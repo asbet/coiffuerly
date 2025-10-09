@@ -24,6 +24,8 @@
   "type": "module",
   "scripts": {
     "dev": "ts-node src/index.ts",
-    "test": "jest --env=node --runInBand"
+    "test": "jest --env=node --runInBand",
+    "build": "npx prisma generate && tsc",
+    "start": "node dist/index.js"
   }
 }
