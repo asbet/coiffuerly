@@ -20,9 +20,14 @@ input SignUpInput {
   firstName: String
   lastName: String
 }
+input LoginInput {
+  email: String!
+  password: String!
+}
 
 type Mutation {
   signup(input: SignUpInput!): User!
+  login(input: LoginInput!): User!
 }
 
 type Query {

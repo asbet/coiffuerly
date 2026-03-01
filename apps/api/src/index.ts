@@ -2,7 +2,7 @@ import { createServer } from "http";
 import { createYoga } from "graphql-yoga";
 import { readFileSync } from "fs";
 import path from "path";
-import { mutationResolvers } from "./resolvers/mutation.js";
+import { mutationResolvers } from "./resolvers/auth.resolver.js";
 
 import { makeExecutableSchema } from "@graphql-tools/schema";
 
