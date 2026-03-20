@@ -4,6 +4,7 @@ import "@/app/globals.css";
 import type { ReactNode } from "react";
 import Navbar from "@/components/navbar/navbar";
 import { Footer } from "@/components/footer";
+import { Providers } from "@/components/theme-provider";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -22,15 +23,17 @@ export default async function LocaleLayout({
   const { locale } = await params;
 
   return (
-    <html lang={locale}>
+    <html lang={locale} suppressHydrationWarning>
       <body className={`${inter.className} min-h-screen flex flex-col`}>
-        <Navbar />
+        <Providers>
+          <Navbar />
 
-        <main className="flex-1 flex justify-center items-center">
-          {children}
-        </main>
+          <main className="flex-1 flex justify-center items-center">
+            {children}
+          </main>
 
-        <Footer />
+          <Footer />
+        </Providers>
       </body>
     </html>
   );

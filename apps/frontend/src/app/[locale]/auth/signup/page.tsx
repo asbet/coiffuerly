@@ -283,7 +283,7 @@ export default function SignupPage() {
           <div className="text-sm text-center text-slate-500">
             Already have an account?{" "}
             <Link
-              href={`/${locale}/auth/login`}
+              href={`/${locale}/auth/signIn`}
               className="text-indigo-600 hover:text-indigo-700 font-semibold hover:underline transition-colors"
             >
               Sign in

@@ -32,6 +32,21 @@
     --ring: 173 58% 39%;
 
     --radius: 0.5rem;
+
+    /* Auth Page specific variables */
+    --auth-bg-from: 243 75% 97%; /* brand-50 */
+    --auth-bg-to: 270 70% 96%;   /* purple-50 */
+    --card-glass: 0 0% 100% / 0.8;
+    --input-glass: 0 0% 100% / 0.5;
+    --border-glass: 214.3 31.8% 91.4%; /* gray-200 */
+    --social-bg: 0 0% 100%;
+    --social-border: 214.3 31.8% 91.4%;
+
+    /* Navbar specific */
+    --navbar-bg: 0 0% 100% / 1;
+    --navbar-border: 214.3 31.8% 91.4%; /* gray-200 */
+    --navbar-text: 215.4 16.3% 46.9%;   /* gray-600 */
+    --navbar-text-hover: 173 58% 39%;   /* brand-600 */
   }
 
   .dark {
@@ -62,6 +77,21 @@
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;
     --ring: 173 58% 39%;
+
+    /* Auth Page specific variables - Dark Mode */
+    --auth-bg-from: 222.2 84% 4.9%; /* gray-900 */
+    --auth-bg-to: 222.2 47% 11%;    /* gray-800 */
+    --card-glass: 222.2 47% 11% / 0.8;
+    --input-glass: 222.2 84% 4.9% / 0.5;
+    --border-glass: 217.2 32.6% 17.5%; /* gray-700 */
+    --social-bg: 222.2 47% 11%; /* gray-800 */
+    --social-border: 217.2 32.6% 17.5%;
+
+    /* Navbar specific - Dark Mode */
+    --navbar-bg: 222.2 84% 4.9% / 1;    /* gray-900 */
+    --navbar-border: 217.2 32.6% 17.5%; /* gray-800 */
+    --navbar-text: 215 20.2% 65.1%;     /* gray-300 */
+    --navbar-text-hover: 173 58% 50%;   /* brand-400 */
   }
 }
 
@@ -92,6 +122,18 @@
 
   --color-card: hsl(var(--card));
   --color-card-foreground: hsl(var(--card-foreground));
+
+  --color-brand-50: #f0fdfa;
+  --color-brand-100: #ccfbf1;
+  --color-brand-200: #99f6e4;
+  --color-brand-300: #5eead4;
+  --color-brand-400: #2dd4bf;
+  --color-brand-500: #14b8a6;
+  --color-brand-600: #0d9488;
+  --color-brand-700: #0f766e;
+  --color-brand-800: #115e59;
+  --color-brand-900: #134e4a;
+  --color-brand-950: #042f2e;
 
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
@@ -134,4 +176,22 @@
   @media (width >= 1400px) {
     max-width: 1400px;
   }
+}
+
+@utility auth-gradient {
+  background: linear-gradient(to bottom right, hsl(var(--auth-bg-from)), hsl(var(--auth-bg-to)));
+}
+
+@utility glass-card {
+  background-color: hsl(var(--card-glass));
+  backdrop-filter: blur(8px);
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  border: 0;
+}
+
+@utility social-button {
+  background-color: hsl(var(--social-bg));
+  border: 1px solid hsl(var(--social-border));
+  color: hsl(var(--foreground));
+  @apply ring-offset-background focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 border h-11 w-full px-4 hover:bg-gray-50 dark:hover:bg-gray-700;
 }
