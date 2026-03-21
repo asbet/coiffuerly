@@ -148,7 +148,7 @@ export default function AuthPage() {
               SalonBook
             </span>
           </div>
-          
+
           {/* Segmented Control for Toggle */}
           <div className="p-1 bg-gray-100 dark:bg-gray-800 rounded-lg">
             <SegmentedControl
@@ -167,7 +167,7 @@ export default function AuthPage() {
 
         <CardContent className="space-y-6 pt-4 overflow-hidden">
           {/* Social Logins */}
-          <div className="space-y-3">
+          {/* <div className="space-y-3">
             <button type="button" className="social-button">
               <svg className="h-4 w-4 mr-2" viewBox="0 0 24 24">
                 <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"></path>
@@ -183,7 +183,7 @@ export default function AuthPage() {
               </svg>
               Continue with Facebook
             </button>
-          </div>
+          </div> */}
 
           <div className="relative">
             <div className="absolute inset-0 flex items-center">
