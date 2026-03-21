@@ -20,9 +20,7 @@ const typeDefs = readFileSync(
 const schema = makeExecutableSchema({
   typeDefs,
   resolvers: {
-    Query: {
-      hello: () => "Hello World",
-    },
+    Query: {},
     Mutation: mutationResolvers(prisma),
   },
 });
