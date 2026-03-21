@@ -120,7 +120,7 @@ export default function AuthPage() {
 
       if (data.errors) {
         const error = data.errors[0];
-        if (error?.extensions?.code === "USER_EXISTS" || error.message.includes("Email already in use")) {
+        if (error?.extensions?.code === "USER_EXISTS") {
           signupForm.setError("email", { message: "Email already in use" });
         } else {
           setGlobalError(error.message || "Something went wrong. Please try again.");

@@ -3,20 +3,20 @@ import { createYoga } from "graphql-yoga";
 import { readFileSync } from "fs";
 import path from "path";
 import { mutationResolvers } from "./resolvers/auth.resolver.js";
-
 import { makeExecutableSchema } from "@graphql-tools/schema";
-
 import { fileURLToPath } from "url";
+import { PrismaClient } from "@prisma/client";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-import { PrismaClient } from "@prisma/client";
-
-
 const prisma = new PrismaClient();
-const typeDefs = readFileSync(path.join(__dirname, "./schema.graphql"), "utf-8");
-// Build executable schema
+
+const typeDefs = readFileSync(
+  path.join(__dirname, "./schema.graphql"),
+  "utf-8",
+);
+
 const schema = makeExecutableSchema({
   typeDefs,
   resolvers: {
@@ -27,25 +27,21 @@ const schema = makeExecutableSchema({
   },
 });
 
-// Create Yoga server
-const yoga = createYoga({ schema });
+const yoga = createYoga({
+  schema,
+  context: async ({ request }) => {
+    const acceptLanguage = request.headers.get("accept-language") || "en";
+    const locale = acceptLanguage.split(",")[0]?.split("-")[0] || "en";
 
-const server = createServer(yoga)
-// const yoga = createYoga({
-//   schema: createSchema({
-//     typeDefs: /* GraphQL */ `
-//       type Query {
-//         hello(name: String): String!
-//       }
-//     `,
-//     resolvers: {
-//       Query: {
-//         hello: (_: unknown, args: { name?: string }) =>
-//           `Hello, ${args.name || "World"}!`,
-//       },
-//     },
-//   }),
-// });
+    return {
+      prisma,
+      locale,
+      request,
+    };
+  },
+});
+
+const server = createServer(yoga);
 
 server.listen(4000, () => {
   console.log("🚀 Server running on http://localhost:4000/graphql");
