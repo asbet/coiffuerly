@@ -1,0 +1,35 @@
+enum Role {
+  USER
+  OWNER
+  ADMIN
+}
+
+type User {
+  id: ID!
+  email: String!
+  firstName: String
+  lastName: String
+  role: Role!
+  createdAt: String!
+  updatedAt: String!
+}
+
+input SignUpInput {
+  email: String!
+  password: String!
+  firstName: String
+  lastName: String
+}
+input LoginInput {
+  email: String!
+  password: String!
+}
+
+type Mutation {
+  signup(input: SignUpInput!): User!
+  login(input: LoginInput!): User!
+}
+
+type Query {
+  hello: String
+}

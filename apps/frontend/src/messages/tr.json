@@ -1,0 +1,21 @@
+{
+    "signup": {
+        "title": "Hesap Oluştur",
+        "description": "Bugün Coiffuerly'ye katılın",
+        "fields": {
+            "name": "Ad Soyad",
+            "email": "E-posta Adresi",
+            "password": "Şifre",
+            "confirmPassword": "Şifreyi Onayla",
+            "submit": "Kayıt Ol"
+        },
+        "errors": {
+            "required": "Bu alan zorunludur",
+            "email": "Geçersiz e-posta adresi",
+            "passwordLength": "Şifre en az 8 karakter olmalıdır",
+            "passwordMatch": "Şifreler eşleşmiyor"
+        },
+        "alreadyHaveAccount": "Zaten bir hesabınız var mı?",
+        "login": "Giriş yap"
+    }
+}
