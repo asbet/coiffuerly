@@ -5,7 +5,6 @@ import { useParams, useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Loader2,
@@ -27,8 +26,6 @@ import {
   Card,
   CardContent,
   CardHeader,
-  CardTitle,
-  CardDescription,
 } from "@/ui/card";
 import {
   Form,
@@ -64,7 +61,6 @@ type SignupFormValues = z.infer<typeof signupSchema>;
 export default function AuthPage() {
   const { locale } = useParams<{ locale: string }>();
   const router = useRouter();
-  const t = getMessages(locale).signup;
 
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [loading, setLoading] = useState(false);
