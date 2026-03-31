@@ -14,11 +14,10 @@ import {
   Eye,
   EyeOff,
   ArrowRight,
-  CheckCircle2,
 } from "lucide-react";
 
 import { getMessages } from "@/lib/i18n";
-import { signup, login } from "@/services/auth";
+import { login } from "@/services/auth";
 
 import { Button } from "@/ui/button";
 import { Input } from "@/ui/input";
@@ -53,7 +52,6 @@ export default function SignInPage() {
 
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [globalError, setGlobalError] = useState<string | null>(null);
 
   const form = useForm<LoginFormValues>({
@@ -199,7 +197,7 @@ export default function SignInPage() {
 
         <CardFooter className="flex flex-col space-y-4 border-t bg-slate-50/50 p-6 rounded-b-xl">
           <div className="text-sm text-center text-slate-500">
-            Don't have an account?{" "}
+            Don&apos;t have an account?{" "}
             <Link
               href={`/${locale}/auth/signup`}
               className="text-indigo-600 hover:text-indigo-700 font-semibold hover:underline transition-colors"
