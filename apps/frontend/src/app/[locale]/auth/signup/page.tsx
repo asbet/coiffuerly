@@ -14,7 +14,6 @@ import {
   Eye,
   EyeOff,
   ArrowRight,
-  CheckCircle2,
 } from "lucide-react";
 
 import { getMessages } from "@/lib/i18n";

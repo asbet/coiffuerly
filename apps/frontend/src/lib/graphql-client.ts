@@ -3,7 +3,7 @@ const GRAPHQL_ENDPOINT =
 
 export async function graphqlRequest<T>(
     query: string,
-    variables?: Record<string, any>,
+    variables?: Record<string, unknown>,
 ): Promise<T> {
     const res = await fetch(GRAPHQL_ENDPOINT, {
         method: "POST",

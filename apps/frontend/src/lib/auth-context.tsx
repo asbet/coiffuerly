@@ -88,7 +88,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       setUser(mockUser);
       localStorage.setItem("salonbook_user", JSON.stringify(mockUser));
-    } catch (error) {
+    } catch {
       throw new Error("Login failed");
     } finally {
       setIsLoading(false);
@@ -118,7 +118,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       setUser(newUser);
       localStorage.setItem("salonbook_user", JSON.stringify(newUser));
-    } catch (error) {
+    } catch {
       throw new Error("Signup failed");
     } finally {
       setIsLoading(false);
