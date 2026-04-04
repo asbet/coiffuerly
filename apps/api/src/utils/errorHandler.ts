@@ -44,6 +44,7 @@ export function handleError(error: unknown, locale: string = "en") {
   }
 
   // Unknown fallback
+  console.error("Unknown API Error:", error);
   return new GraphQLError(translateError("INTERNAL_ERROR", locale), {
     extensions: {
       code: "INTERNAL_ERROR",
