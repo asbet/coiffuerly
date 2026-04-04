@@ -1,16 +1,18 @@
+import { env } from "@/lib/api-url";
+
 export interface SignupValues {
-    email: string;
-    password: string;
-    firstName: string;
-    lastName: string;
+  email: string;
+  password: string;
+  firstName: string;
+  lastName: string;
 }
 
 export async function signup(values: SignupValues) {
-    const response = await fetch("http://localhost:4000/graphql", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-            query: `
+  const response = await fetch(env.apiUrl, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      query: `
         mutation Signup($input: SignUpInput!) {
           signup(input: $input) {
             id
@@ -18,29 +20,27 @@ export async function signup(values: SignupValues) {
           }
         }
       `,
-            variables: {
-                input: values,
-            },
-        }),
-    });
+      variables: {
+        input: values,
+      },
+    }),
+  });
 
-    const data = await response.json();
-    return data;
+  const data = await response.json();
+  return data;
 }
-
 
 export interface LoginValues {
-    email: string;
-    password: string;
+  email: string;
+  password: string;
 }
 
-
 export async function login(values: LoginValues) {
-    const response = await fetch("http://localhost:4000/graphql", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-            query: `
+  const response = await fetch(env.apiUrl, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      query: `
         mutation Login($input: LoginInput!) {
           login(input: $input) {
             id
@@ -50,12 +50,12 @@ export async function login(values: LoginValues) {
           }
         }
       `,
-            variables: {
-                input: values,
-            },
-        }),
-    });
+      variables: {
+        input: values,
+      },
+    }),
+  });
 
-    const data = await response.json();
-    return data;
+  const data = await response.json();
+  return data;
 }

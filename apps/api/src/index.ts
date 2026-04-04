@@ -41,6 +41,13 @@ const yoga = createYoga({
 
 const server = createServer(yoga);
 
-server.listen(4000, () => {
-  console.log("🚀 Server running on http://localhost:4000/graphql");
+const port = process.env.PORT || 4000;
+const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+
+if (!apiUrl) {
+  throw new Error("NEXT_PUBLIC_API_URL is not defined from backend");
+}
+
+server.listen(port, () => {
+  console.log(`🚀 Server running on ${apiUrl}`);
 });
