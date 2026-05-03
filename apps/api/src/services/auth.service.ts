@@ -1,8 +1,8 @@
 import bcrypt from "bcryptjs";
 import { throwError } from "../utils/errors.js";
 import type { PrismaClient } from "@prisma/client";
-import { generateAccessToken, generateRefreshToken } from "../types/auth/tokens.js";
-import { hashRefreshToken } from "../types/auth/refreshToken.js";
+import { generateAccessToken, generateRefreshToken, verifyRefreshToken } from "../types/auth/tokens.js";
+import { hashRefreshToken, compareRefreshToken } from "../types/auth/refreshToken.js";
 
 export class AuthService {
   constructor(private prisma: PrismaClient) {}
@@ -45,6 +45,36 @@ export class AuthService {
     }
 
     return this.generateAuthPayload(user);
+  }
+
+  async logout(userId: string) {
+    await this.prisma.user.update({
+      where: { id: userId },
+      data: { refreshToken: null },
+    });
+    return true;
+  }
+
+  async refreshTokens(token: string) {
+    try {
+      const payload = verifyRefreshToken(token);
+      const user = await this.prisma.user.findUnique({
+        where: { id: payload.userId },
+      });
+
+      if (!user || !user.refreshToken) {
+        throwError("UNAUTHORIZED");
+      }
+
+      const isValid = await compareRefreshToken(token, user.refreshToken);
+      if (!isValid) {
+        throwError("UNAUTHORIZED");
+      }
+
+      return this.generateAuthPayload(user);
+    } catch (e) {
+      throwError("UNAUTHORIZED");
+    }
   }
 
   private formatUser(user: any) {

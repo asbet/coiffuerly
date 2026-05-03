@@ -7,6 +7,8 @@ type AuthResponse {
 type Mutation {
   signup(input: SignUpInput!): AuthResponse!
   login(input: LoginInput!): AuthResponse!
+  logout: Boolean!
+  refreshToken: AuthResponse!
 }
 
 input SignUpInput {
