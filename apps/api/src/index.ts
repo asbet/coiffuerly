@@ -1,33 +1,29 @@
 import { createServer } from "http";
 import { createYoga } from "graphql-yoga";
-import { readFileSync } from "fs";
 import path from "path";
-import { mutationResolvers } from "./resolvers/auth.resolver.js";
 import { makeExecutableSchema } from "@graphql-tools/schema";
 import { fileURLToPath } from "url";
 import { PrismaClient } from "@prisma/client";
+import { loadFilesSync } from '@graphql-tools/load-files';
+import { mergeTypeDefs } from '@graphql-tools/merge';
+import { resolvers } from './resolvers/index.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const prisma = new PrismaClient();
 
-const typeDefs = readFileSync(
-  path.join(__dirname, "./schema.graphql"),
-  "utf-8",
-);
+const typesArray = loadFilesSync(path.join(__dirname, "./schemas/**/*.graphql"));
+const typeDefs = mergeTypeDefs(typesArray);
 
 const schema = makeExecutableSchema({
   typeDefs,
-  resolvers: {
-    Query: {},
-    Mutation: mutationResolvers(prisma),
-  },
+  resolvers,
 });
 
 const yoga = createYoga({
   schema,
-  context: async ({ request }) => {
+  context: async ({ request, res }: any) => {
     const acceptLanguage = request.headers.get("accept-language") || "en";
     const locale = acceptLanguage.split(",")[0]?.split("-")[0] || "en";
 
@@ -35,6 +31,7 @@ const yoga = createYoga({
       prisma,
       locale,
       request,
+      res,
     };
   },
 });
