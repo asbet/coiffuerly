@@ -1,3 +1,7 @@
+type Query {
+  me: User
+}
+
 enum Role {
   USER
   OWNER
