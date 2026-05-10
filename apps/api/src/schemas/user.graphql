@@ -1,0 +1,19 @@
+type Query {
+  me: User
+}
+
+enum Role {
+  USER
+  OWNER
+  ADMIN
+}
+
+type User {
+  id: ID!
+  email: String!
+  firstName: String
+  lastName: String
+  role: Role!
+  createdAt: String!
+  updatedAt: String!
+}

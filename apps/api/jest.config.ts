@@ -18,6 +18,7 @@ const config = {
     moduleNameMapper: {
         "^(\\.{1,2}/.*)\\.js$": "$1",
     },
+    setupFiles: ["<rootDir>/tests/setup.ts"],
 };
 
 export default config;
