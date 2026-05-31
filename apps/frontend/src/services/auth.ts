@@ -15,8 +15,12 @@ export async function signup(values: SignupValues) {
       query: `
         mutation Signup($input: SignUpInput!) {
           signup(input: $input) {
-            id
-            email
+            user {
+              id
+              email
+            }
+            accessToken
+            refreshToken
           }
         }
       `,
@@ -43,10 +47,14 @@ export async function login(values: LoginValues) {
       query: `
         mutation Login($input: LoginInput!) {
           login(input: $input) {
-            id
-            email
-            firstName
-            lastName
+            user {
+              id
+              email
+              firstName
+              lastName
+            }
+            accessToken
+            refreshToken
           }
         }
       `,
