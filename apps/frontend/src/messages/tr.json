@@ -1,21 +1,31 @@
 {
-    "signup": {
-        "title": "Hesap Oluştur",
-        "description": "Bugün Coiffuerly'ye katılın",
-        "fields": {
-            "name": "Ad Soyad",
-            "email": "E-posta Adresi",
-            "password": "Şifre",
-            "confirmPassword": "Şifreyi Onayla",
-            "submit": "Kayıt Ol"
+    "auth": {
+        "invalidMail": "Lütfen geçerli bir e-posta adresi girin.",
+        "requiredPassword": "Şifre zorunludur",
+        "signin": {
+            "title": "Hesabınıza Giriş Yapın",
+            "description": "SalonBook'a hoş geldiniz. Lütfen devam etmek için giriş yapın.",
+            "invalidMailOrPassword": "Geçersiz e-posta veya şifre."
         },
-        "errors": {
-            "required": "Bu alan zorunludur",
-            "email": "Geçersiz e-posta adresi",
-            "passwordLength": "Şifre en az 8 karakter olmalıdır",
-            "passwordMatch": "Şifreler eşleşmiyor"
-        },
-        "alreadyHaveAccount": "Zaten bir hesabınız var mı?",
-        "login": "Giriş yap"
-    }
+        "signup": {
+            "title": "Hesap Oluştur",
+            "description": "Bugün Coiffuerly'ye katılın",
+            "fields": {
+                "name": "Ad Soyad",
+                "email": "E-posta Adresi",
+                "password": "Şifre",
+                "confirmPassword": "Şifreyi Onayla",
+                "submit": "Kayıt Ol"
+            },
+            "errors": {
+                "required": "Bu alan zorunludur",
+                "email": "Geçersiz e-posta adresi",
+                "passwordLength": "Şifre en az 8 karakter olmalıdır",
+                "passwordMatch": "Şifreler eşleşmiyor"
+            },
+            "alreadyHaveAccount": "Zaten bir hesabınız var mı?",
+            "login": "Giriş yap"
+        }
+    },
+    "unknownError": "Bir şeyler yanlış gitti. Lütfen daha sonra tekrar deneyin."
 }
