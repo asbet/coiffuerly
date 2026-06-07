@@ -48,7 +48,7 @@ type LoginFormValues = z.infer<typeof loginSchema>;
 export default function SignInPage() {
   const { locale } = useParams<{ locale: string }>();
   const router = useRouter();
-  const t = getMessages(locale).signup;
+  const t = getMessages(locale);
 
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -67,14 +67,22 @@ export default function SignInPage() {
     setGlobalError(null);
 
     try {
-      const data = await login({
-        email: values.email,
-        password: values.password,
-      });
+      const data = await login(
+        {
+          email: values.email,
+          password: values.password,
+        },
+        locale,
+      );
 
       if (data.errors) {
         const error = data.errors[0];
-        setGlobalError(error.message || "Invalid email or password.");
+        setGlobalError(
+          error.message ||
+            (locale === "tr"
+              ? "Geçersiz e-posta veya şifre."
+              : "Invalid email or password."),
+        );
         return;
       }
 
@@ -84,7 +92,11 @@ export default function SignInPage() {
       router.push(`/${locale}`);
     } catch (error) {
       console.error("Login error:", error);
-      setGlobalError("Something went wrong. Please try again later.");
+      setGlobalError(
+        locale === "tr"
+          ? "Bir şeyler yanlış gitti. Lütfen daha sonra tekrar deneyin."
+          : "Something went wrong. Please try again later.",
+      );
     } finally {
       setLoading(false);
     }
@@ -102,7 +114,7 @@ export default function SignInPage() {
             </div>
           </div>
           <CardTitle className="text-2xl font-bold tracking-tight text-slate-900">
-            {t.title || "Welcome back"}
+            {t.auth.signin.title}
           </CardTitle>
           <CardDescription className="text-slate-500">Sign In</CardDescription>
         </CardHeader>
@@ -122,7 +134,7 @@ export default function SignInPage() {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel className="text-slate-700">
-                      {t.fields?.email || "Email"}
+                      {t.auth.signup.fields.email}
                     </FormLabel>
                     <FormControl>
                       <div className="relative">
@@ -146,7 +158,7 @@ export default function SignInPage() {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel className="text-slate-700">
-                      {t.fields?.password || "Password"}
+                      {t.auth.signup.fields.password}
                     </FormLabel>
                     <FormControl>
                       <div className="relative">
@@ -186,7 +198,7 @@ export default function SignInPage() {
                   </>
                 ) : (
                   <>
-                    {t.fields?.submit || "Create Account"}
+                    {t.auth.signup.fields.submit || "Create Account"}
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </>
                 )}

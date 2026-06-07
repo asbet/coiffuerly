@@ -1,21 +1,31 @@
 {
-    "signup": {
-        "title": "Create an Account",
-        "description": "Join Coiffuerly today",
-        "fields": {
-            "name": "Full Name",
-            "email": "Email Address",
-            "password": "Password",
-            "confirmPassword": "Confirm Password",
-            "submit": "Sign Up"
+    "auth": {
+        "invalidMail": "Please enter a valid email address.",
+        "requiredPassword": "Password is required",
+        "signin": {
+            "title": "Sign In to Your Account",
+            "description": "Welcome to SalonBook. Please sign in to continue.",
+            "invalidMailOrPassword": "Invalid email or password."
         },
-        "errors": {
-            "required": "This field is required",
-            "email": "Invalid email address",
-            "passwordLength": "Password must be at least 8 characters",
-            "passwordMatch": "Passwords do not match"
-        },
-        "alreadyHaveAccount": "Already have an account?",
-        "login": "Log in"
-    }
+        "signup": {
+            "title": "Create an Account",
+            "description": "Join Coiffuerly today",
+            "fields": {
+                "name": "Full Name",
+                "email": "Email Address",
+                "password": "Password",
+                "confirmPassword": "Confirm Password",
+                "submit": "Sign Up"
+            },
+            "errors": {
+                "required": "This field is required",
+                "email": "Invalid email address",
+                "passwordLength": "Password must be at least 8 characters",
+                "passwordMatch": "Passwords do not match"
+            },
+            "alreadyHaveAccount": "Already have an account?",
+            "login": "Log in"
+        }
+    },
+    "unknownError": "Something went wrong. Please try again later."
 }

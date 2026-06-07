@@ -7,10 +7,13 @@ export interface SignupValues {
   lastName: string;
 }
 
-export async function signup(values: SignupValues) {
+export async function signup(values: SignupValues, locale?: string) {
   const response = await fetch(env.apiUrl, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { 
+      "Content-Type": "application/json",
+      ...(locale ? { "Accept-Language": locale } : {})
+    },
     body: JSON.stringify({
       query: `
         mutation Signup($input: SignUpInput!) {
@@ -39,10 +42,13 @@ export interface LoginValues {
   password: string;
 }
 
-export async function login(values: LoginValues) {
+export async function login(values: LoginValues, locale?: string) {
   const response = await fetch(env.apiUrl, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { 
+      "Content-Type": "application/json",
+      ...(locale ? { "Accept-Language": locale } : {})
+    },
     body: JSON.stringify({
       query: `
         mutation Login($input: LoginInput!) {

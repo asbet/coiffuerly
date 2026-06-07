@@ -1,8 +1,13 @@
 import en from "@/messages/en.json";
 import tr from "@/messages/tr.json";
 
-const messages = { en, tr };
+export type Messages = typeof en;
 
-export function getMessages(locale: string) {
+const messages: Record<"en" | "tr", Messages> = {
+    en,
+    tr,
+};
+
+export function getMessages(locale: string): Messages {
     return messages[locale as "en" | "tr"] ?? messages.en;
 }
