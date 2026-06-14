@@ -6,62 +6,36 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import Link from "next/link";
-import {
-  Loader2,
-  Mail,
-  Lock,
-  User,
-  Eye,
-  EyeOff,
-  ArrowRight,
-} from "lucide-react";
+import { Loader2, Mail, Lock, User, ArrowRight, Scissors } from "lucide-react";
 
 import { getMessages } from "@/lib/i18n";
 import { signup } from "@/services/auth";
 
 import { Button } from "@/ui/button";
-import { Input } from "@/ui/input";
 import {
   Card,
   CardContent,
   CardHeader,
   CardTitle,
-  CardDescription,
   CardFooter,
 } from "@/ui/card";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/ui/form";
+import { Form } from "@/ui/form";
 import { Alert, AlertDescription } from "@/ui/alert";
-
-const signupSchema = z
-  .object({
-    name: z.string().min(2, "Name must be at least 2 characters"),
-    email: z.string().email("Please enter a valid email address"),
-    password: z.string().min(8, "Password must be at least 8 characters"),
-    confirmPassword: z.string(),
-  })
-  .refine((d) => d.password === d.confirmPassword, {
-    path: ["confirmPassword"],
-    message: "Passwords do not match",
-  });
-
-type SignupFormValues = z.infer<typeof signupSchema>;
+import { FormFieldItem } from "@/components/form";
+import { createSignupSchema } from "../auth-schema";
+import Brand from "@/components/brand";
 
 export default function SignupPage() {
   const { locale } = useParams<{ locale: string }>();
   const router = useRouter();
-  const t = getMessages(locale).signup;
+  const messages = getMessages(locale);
+  const t = messages.auth.signup;
 
   const [loading, setLoading] = useState(false);
-  const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [globalError, setGlobalError] = useState<string | null>(null);
+
+  const signupSchema = createSignupSchema(messages);
+  type SignupFormValues = z.infer<typeof signupSchema>;
 
   const form = useForm<SignupFormValues>({
     resolver: zodResolver(signupSchema),
@@ -80,54 +54,55 @@ export default function SignupPage() {
       const [firstName, ...lastNameParts] = values.name.trim().split(" ");
       const lastName = lastNameParts.join(" ");
 
-      const data = await signup({
-        email: values.email,
-        password: values.password,
-        firstName: firstName || values.name,
-        lastName: lastName || "",
-      });
+      const data = await signup(
+        {
+          email: values.email,
+          password: values.password,
+          firstName: firstName || values.name,
+          lastName: lastName || "",
+        },
+        locale,
+      );
 
       if (data.errors) {
         const error = data.errors[0];
-        if (
-          error?.extensions?.code === "USER_EXISTS" ||
-          error.message.includes("Email already in use")
-        ) {
-          form.setError("email", { message: "Email already in use" });
-        } else {
-          setGlobalError(
-            error.message || "Something went wrong. Please try again.",
-          );
-        }
+        setGlobalError(
+          error.message ||
+            (locale === "tr"
+              ? "Bir şeyler yanlış gitti. Lütfen tekrar deneyin."
+              : "Something went wrong. Please try again."),
+        );
         return;
       }
+
+      localStorage.setItem("accessToken", data.data.signup.accessToken);
+      localStorage.setItem("user", JSON.stringify(data.data.signup.user));
+      localStorage.setItem("refreshToken", data.data.signup.refreshToken);
 
       router.push(`/${locale}`);
     } catch (error) {
       console.error("Signup error:", error);
-      setGlobalError("Something went wrong. Please try again later.");
+      setGlobalError(
+        locale === "tr"
+          ? "Bir şeyler yanlış gitti. Lütfen daha sonra tekrar deneyin."
+          : "Something went wrong. Please try again later.",
+      );
     } finally {
       setLoading(false);
     }
   }
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center p-4 bg-gradient-to-br from-indigo-50 via-white to-purple-50">
-      <div className="absolute inset-0 bg-grid-slate-100 [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))] -z-10" />
+    <div className="min-h-screen w-full flex items-center justify-center p-4 auth-gradient">
+      <div className="absolute inset-0 bg-grid-slate-100/50 [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))] dark:bg-grid-slate-700/10 -z-10" />
 
-      <Card className="w-full max-w-md shadow-2xl border-0 bg-white/80 backdrop-blur-xl ring-1 ring-slate-900/5">
-        <CardHeader className="space-y-1 text-center pb-2">
-          <div className="flex justify-center mb-4">
-            <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
-              <User className="h-6 w-6" />
-            </div>
-          </div>
-          <CardTitle className="text-2xl font-bold tracking-tight text-slate-900">
+      <Card className="w-full max-w-md glass-card">
+        <CardHeader className="space-y-4 text-center pb-2">
+          <Brand />
+
+          <CardTitle className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
             {t.title || "Create an account"}
           </CardTitle>
-          <CardDescription className="text-slate-500">
-            Enter your details below to create your account
-          </CardDescription>
         </CardHeader>
 
         <CardContent className="pt-4">
@@ -139,127 +114,45 @@ export default function SignupPage() {
 
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-              <FormField
+              <FormFieldItem
                 control={form.control}
                 name="name"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-slate-700">
-                      {t.fields?.name || "Full Name"}
-                    </FormLabel>
-                    <FormControl>
-                      <div className="relative">
-                        <User className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
-                        <Input
-                          placeholder="John Doe"
-                          className="pl-9 bg-slate-50 border-slate-200 focus:bg-white transition-colors"
-                          {...field}
-                        />
-                      </div>
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
+                label={t.fields?.name || "Full Name"}
+                type="text"
+                placeholder="John Doe"
+                icon={User}
               />
 
-              <FormField
+              <FormFieldItem
                 control={form.control}
                 name="email"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-slate-700">
-                      {t.fields?.email || "Email"}
-                    </FormLabel>
-                    <FormControl>
-                      <div className="relative">
-                        <Mail className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
-                        <Input
-                          placeholder="name@example.com"
-                          type="email"
-                          className="pl-9 bg-slate-50 border-slate-200 focus:bg-white transition-colors"
-                          {...field}
-                        />
-                      </div>
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
+                label={t.fields?.email || "Email"}
+                type="email"
+                placeholder="name@example.com"
+                icon={Mail}
               />
 
-              <FormField
+              <FormFieldItem
                 control={form.control}
                 name="password"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-slate-700">
-                      {t.fields?.password || "Password"}
-                    </FormLabel>
-                    <FormControl>
-                      <div className="relative">
-                        <Lock className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
-                        <Input
-                          type={showPassword ? "text" : "password"}
-                          placeholder="••••••••"
-                          className="pl-9 pr-9 bg-slate-50 border-slate-200 focus:bg-white transition-colors"
-                          {...field}
-                        />
-                        <button
-                          type="button"
-                          onClick={() => setShowPassword(!showPassword)}
-                          className="absolute right-3 top-2.5 text-slate-400 hover:text-slate-600 focus:outline-none"
-                        >
-                          {showPassword ? (
-                            <EyeOff className="h-4 w-4" />
-                          ) : (
-                            <Eye className="h-4 w-4" />
-                          )}
-                        </button>
-                      </div>
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
+                label={t.fields?.password || "Password"}
+                type="password"
+                placeholder="••••••••"
+                icon={Lock}
               />
 
-              <FormField
+              <FormFieldItem
                 control={form.control}
                 name="confirmPassword"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-slate-700">
-                      {t.fields?.confirmPassword || "Confirm Password"}
-                    </FormLabel>
-                    <FormControl>
-                      <div className="relative">
-                        <Lock className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
-                        <Input
-                          type={showConfirmPassword ? "text" : "password"}
-                          placeholder="••••••••"
-                          className="pl-9 pr-9 bg-slate-50 border-slate-200 focus:bg-white transition-colors"
-                          {...field}
-                        />
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setShowConfirmPassword(!showConfirmPassword)
-                          }
-                          className="absolute right-3 top-2.5 text-slate-400 hover:text-slate-600 focus:outline-none"
-                        >
-                          {showConfirmPassword ? (
-                            <EyeOff className="h-4 w-4" />
-                          ) : (
-                            <Eye className="h-4 w-4" />
-                          )}
-                        </button>
-                      </div>
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
+                label={t.fields?.confirmPassword || "Confirm Password"}
+                type="password"
+                placeholder="••••••••"
+                icon={Lock}
               />
 
               <Button
-                className="w-full mt-6 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 shadow-lg shadow-indigo-200 transition-all duration-200"
+                type="submit"
+                className="w-full h-10 bg-brand-600 hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-600 text-white shadow-lg transition-all duration-200"
                 disabled={loading}
               >
                 {loading ? (
@@ -278,22 +171,18 @@ export default function SignupPage() {
           </Form>
         </CardContent>
 
-        <CardFooter className="flex flex-col space-y-4 border-t bg-slate-50/50 p-6 rounded-b-xl">
-          <div className="text-sm text-center text-slate-500">
+        <CardFooter className="flex flex-col space-y-4 border-t border-[hsl(var(--social-border))] bg-slate-50/50 dark:bg-slate-950/20 p-6 rounded-b-xl">
+          <div className="text-sm text-center text-slate-500 dark:text-slate-400">
             Already have an account?{" "}
             <Link
               href={`/${locale}/auth/signIn`}
-              className="text-indigo-600 hover:text-indigo-700 font-semibold hover:underline transition-colors"
+              className="text-brand-600 dark:text-brand-400 font-semibold hover:underline transition-colors"
             >
-              Sign in
+              Sign In
             </Link>
           </div>
         </CardFooter>
       </Card>
-
-      {/* Decorative elements */}
-      <div className="absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-purple-200/30 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 right-0 translate-x-1/2 translate-y-1/2 w-96 h-96 bg-indigo-200/30 rounded-full blur-3xl pointer-events-none" />
     </div>
   );
 }
