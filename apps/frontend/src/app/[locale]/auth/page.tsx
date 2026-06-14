@@ -19,6 +19,7 @@ import { SegmentedControl } from "@/ui/segmented-control";
 import { getErrorMessage } from "@/utils/get-error-message";
 import { FormFieldItem } from "@/components/form";
 import { createLoginSchema, createSignupSchema } from "./auth-schema";
+import Brand from "@/components/brand";
 
 export default function AuthPage() {
   type LoginFormValues = z.infer<typeof loginSchema>;
@@ -125,12 +126,7 @@ export default function AuthPage() {
 
       <Card className="w-full max-w-md glass-card">
         <CardHeader className="space-y-4 text-center pb-2">
-          <div className="flex items-center justify-center space-x-2 mb-2">
-            <Scissors className="h-8 w-8 text-brand-600 dark:text-brand-400" />
-            <span className="text-2xl font-bold text-gray-900 dark:text-white">
-              SalonBook
-            </span>
-          </div>
+          <Brand />
 
           {/* Segmented Control for Toggle */}
           <div className="p-1 bg-gray-100 dark:bg-gray-800 rounded-lg">

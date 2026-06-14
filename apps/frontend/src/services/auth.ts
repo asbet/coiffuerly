@@ -10,7 +10,7 @@ export interface SignupValues {
 export async function signup(values: SignupValues, locale?: string) {
   const response = await fetch(env.apiUrl, {
     method: "POST",
-    headers: { 
+    headers: {
       "Content-Type": "application/json",
       ...(locale ? { "Accept-Language": locale } : {})
     },
@@ -20,6 +20,8 @@ export async function signup(values: SignupValues, locale?: string) {
           signup(input: $input) {
             user {
               id
+              firstName
+              lastName
               email
             }
             accessToken
@@ -45,7 +47,7 @@ export interface LoginValues {
 export async function login(values: LoginValues, locale?: string) {
   const response = await fetch(env.apiUrl, {
     method: "POST",
-    headers: { 
+    headers: {
       "Content-Type": "application/json",
       ...(locale ? { "Accept-Language": locale } : {})
     },
