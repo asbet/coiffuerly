@@ -10,8 +10,8 @@ export const authResolvers = {
     Mutation: {
         signup: safeResolver(async (_: unknown, args: SignupArgs, ctx: any) => {
             const authService = new AuthService(ctx.prisma);
-            const { email, password, firstName, lastName } = args.input;
-            const result = await authService.signup(email, password, firstName, lastName);
+            const { email, password, firstName, lastName, role } = args.input;
+            const result = await authService.signup(email, password, firstName, lastName, role);
 
             if (ctx.res) {
                 ctx.res.setHeader("Set-Cookie", [

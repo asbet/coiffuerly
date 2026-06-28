@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import Navbar from "@/components/navbar/navbar";
 import { Footer } from "@/components/footer";
 import { Providers } from "@/components/theme-provider";
+import { WelcomePopup } from "@/components/welcome-popup";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -33,6 +34,7 @@ export default async function LocaleLayout({
           </main>
 
           <Footer />
+          <WelcomePopup />
         </Providers>
       </body>
     </html>

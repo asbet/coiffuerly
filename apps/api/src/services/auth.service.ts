@@ -4,6 +4,8 @@ import type { PrismaClient } from "@prisma/client";
 import { generateAccessToken, generateRefreshToken, verifyRefreshToken } from "../types/auth/tokens.js";
 import { hashRefreshToken, compareRefreshToken } from "../types/auth/refreshToken.js";
 
+import { Role } from "@repo/types";
+
 export class AuthService {
   constructor(private prisma: PrismaClient) {}
   async signup(
@@ -11,6 +13,7 @@ export class AuthService {
     password: string,
     firstName: string,
     lastName: string,
+    role?: Role,
   ) {
     const existing = await this.prisma.user.findUnique({ where: { email } });
     if (existing) throwError("USER_EXISTS");
@@ -23,6 +26,7 @@ export class AuthService {
         password: hashed,
         firstName,
         lastName,
+        ...(role ? { role } : {}),
       },
     });
 

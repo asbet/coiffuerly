@@ -16,6 +16,7 @@ input SignUpInput {
   password: String!
   firstName: String
   lastName: String
+  role: String
 }
 
 input LoginInput {

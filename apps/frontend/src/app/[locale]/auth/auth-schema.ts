@@ -1,5 +1,6 @@
 import * as z from "zod";
 import type { Messages } from "@/lib/i18n";
+import { Role } from "@repo/types";
 
 export const createLoginSchema = (messages: Messages) =>
     z.object({
@@ -16,6 +17,7 @@ export const createSignupSchema = (messages: Messages) =>
                 .string()
                 .min(8, messages.auth.signup.errors.passwordLength),
             confirmPassword: z.string(),
+            role: z.nativeEnum(Role).default(Role.USER),
         })
         .refine((data) => data.password === data.confirmPassword, {
             path: ["confirmPassword"],
