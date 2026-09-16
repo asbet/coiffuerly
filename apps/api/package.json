@@ -36,9 +36,10 @@
   },
   "type": "module",
   "scripts": {
-    "dev": "tsx watch src/index.ts",
+    "dev": "tsx watch --env-file=.env src/index.ts",
     "test": "node --experimental-vm-modules --no-warnings ../../node_modules/jest/bin/jest.js --env=node --runInBand",
+    "postinstall": "prisma generate",
     "build": "npx prisma generate && tsc -p tsconfig.build.json && node -e \"import('node:fs').then(fs => fs.cpSync('src/schemas', 'dist/schemas', { recursive: true }))\"",
-    "start": "node dist/index.js"
+    "start": "node --env-file=.env dist/index.js"
   }
 }
