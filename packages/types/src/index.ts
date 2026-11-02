@@ -3,3 +3,8 @@ export enum Role {
   OWNER = "OWNER",
   ADMIN = "ADMIN",
 }
+
+export enum SignupRole {
+  USER = "USER",
+  OWNER = "OWNER",
+}

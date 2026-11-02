@@ -1,9 +1,9 @@
-import { Role } from "@repo/types";
+import { SignupRole } from "@repo/types";
 
 export interface SignupInput {
-    email: string;
-    password: string;
-    firstName: string;
-    lastName: string;
-    role?: Role;
+  email: string;
+  password: string;
+  firstName?: string;
+  lastName?: string;
+  role?: SignupRole;
 }

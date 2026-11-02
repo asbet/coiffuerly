@@ -1,20 +1,26 @@
 import bcrypt from "bcryptjs";
 import { throwError } from "../utils/errors.js";
-import type { PrismaClient } from "@prisma/client";
+import type { PrismaClient, User } from "@prisma/client";
 import { generateAccessToken, generateRefreshToken, verifyRefreshToken } from "../types/auth/tokens.js";
 import { hashRefreshToken, compareRefreshToken } from "../types/auth/refreshToken.js";
 
-import { Role } from "@repo/types";
+import { Role, SignupRole } from "@repo/types";
 
 export class AuthService {
   constructor(private prisma: PrismaClient) {}
   async signup(
     email: string,
     password: string,
-    firstName: string,
-    lastName: string,
-    role?: Role,
+    firstName?: string,
+    lastName?: string,
+    role?: SignupRole | Role | string,
   ) {
+    const assignedRole = role ?? Role.USER;
+
+    if (assignedRole !== Role.USER && assignedRole !== Role.OWNER) {
+      throwError("BAD_REQUEST");
+    }
+
     const existing = await this.prisma.user.findUnique({ where: { email } });
     if (existing) throwError("USER_EXISTS");
 
@@ -24,9 +30,9 @@ export class AuthService {
       data: {
         email,
         password: hashed,
-        firstName,
-        lastName,
-        ...(role ? { role } : {}),
+        ...(firstName !== undefined ? { firstName } : {}),
+        ...(lastName !== undefined ? { lastName } : {}),
+        role: assignedRole as Role,
       },
     });
 
@@ -81,7 +87,7 @@ export class AuthService {
     }
   }
 
-  private formatUser(user: any) {
+  private formatUser(user: User) {
     return {
       id: user.id,
       email: user.email,
@@ -93,7 +99,7 @@ export class AuthService {
     };
   }
 
-  private async generateAuthPayload(user: any) {
+  private async generateAuthPayload(user: User) {
     const payload = { userId: user.id, email: user.email };
     const accessToken = generateAccessToken(payload);
     const refreshToken = generateRefreshToken(payload);

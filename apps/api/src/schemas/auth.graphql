@@ -1,3 +1,8 @@
+enum SignupRole {
+  USER
+  OWNER
+}
+
 type AuthResponse {
   user: User!
   accessToken: String!
@@ -16,7 +21,7 @@ input SignUpInput {
   password: String!
   firstName: String
   lastName: String
-  role: String
+  role: SignupRole = USER
 }
 
 input LoginInput {
