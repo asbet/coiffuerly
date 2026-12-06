@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams, useParams } from "next/navigation";
 import { ArrowLeft, ArrowRight, Scissors } from "lucide-react";
 import type { Coiffeur } from "@repo/types";
 import { getCoiffeurs } from "@/services/coiffeur";
@@ -48,9 +48,13 @@ export function BookingClient() {
     setSelectedId(id);
   };
 
+  const params = useParams<{ locale?: string }>();
+  const locale = params?.locale;
+  const localePrefix = locale ? `/${locale}` : "";
+
   const handleNext = () => {
     if (selectedId) {
-      router.push(`/book/services?coiffeurId=${encodeURIComponent(selectedId)}`);
+      router.push(`${localePrefix}/book/services?coiffeurId=${encodeURIComponent(selectedId)}`);
     }
   };
 

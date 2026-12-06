@@ -21,5 +21,6 @@ type Coiffeur {
 
 extend type Query {
   coiffeurs(take: Int = 20, skip: Int = 0): [Coiffeur!]!
+  coiffeur(id: ID!): Coiffeur
 }
 
