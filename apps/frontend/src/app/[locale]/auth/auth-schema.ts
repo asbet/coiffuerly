@@ -17,7 +17,7 @@ export const createSignupSchema = (messages: Messages) =>
                 .string()
                 .min(8, messages.auth.signup.errors.passwordLength),
             confirmPassword: z.string(),
-            role: z.nativeEnum(Role).default(Role.USER),
+            role: z.nativeEnum(Role),
         })
         .refine((data) => data.password === data.confirmPassword, {
             path: ["confirmPassword"],

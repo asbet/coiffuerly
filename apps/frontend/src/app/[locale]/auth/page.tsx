@@ -11,6 +11,7 @@ import { Loader2, Mail, Lock, User, ArrowRight } from "lucide-react";
 import { getMessages } from "@/lib/i18n";
 import { signup, login } from "@/services/auth";
 import { notifyAuthChange } from "@/lib/auth-events";
+import { Role } from "@repo/types";
 
 import { Button } from "@/ui/button";
 import { Card, CardContent, CardHeader } from "@/ui/card";
@@ -44,7 +45,13 @@ export default function AuthPage() {
 
   const signupForm = useForm<SignupFormValues>({
     resolver: zodResolver(signupSchema),
-    defaultValues: { name: "", email: "", password: "", confirmPassword: "" },
+    defaultValues: {
+      name: "",
+      email: "",
+      password: "",
+      confirmPassword: "",
+      role: Role.USER,
+    },
   });
 
   async function onLoginSubmit(values: LoginFormValues) {
