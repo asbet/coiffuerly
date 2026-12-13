@@ -54,15 +54,15 @@ export function CoiffeurCard({
       onClick={() => onSelect(coiffeur.id)}
       onKeyDown={handleKeyDown}
       className={cn(
-        "relative max-w-none cursor-pointer transition-all duration-200 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-600 focus-visible:ring-offset-2",
+        "relative max-w-none cursor-pointer transition-all duration-200 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2",
         isSelected
-          ? "border-pink-600 ring-2 ring-pink-600 bg-pink-50/40 dark:bg-pink-950/20 shadow-md"
-          : "border-border hover:border-pink-300 dark:hover:border-pink-800 bg-card",
+          ? "border-brand-600 ring-2 ring-brand-600 bg-brand-50/40 dark:bg-brand-950/20 shadow-md"
+          : "border-border hover:border-brand-300 dark:hover:border-brand-800 bg-card",
       )}
     >
       {isSelected && (
-        <div className="absolute right-3 top-3 text-pink-600 dark:text-pink-400">
-          <CheckCircle2 className="h-5 w-5 fill-pink-600 text-white dark:fill-pink-500" />
+        <div className="absolute right-3 top-3 text-brand-600 dark:text-brand-400">
+          <CheckCircle2 className="h-5 w-5 fill-brand-600 text-white dark:fill-brand-500" />
         </div>
       )}
 
@@ -75,7 +75,7 @@ export function CoiffeurCard({
                 alt={coiffeur.displayName}
               />
             )}
-            <AvatarFallback className="bg-pink-100 text-pink-800 font-semibold dark:bg-pink-950 dark:text-pink-200">
+            <AvatarFallback className="bg-brand-100 text-brand-800 font-semibold dark:bg-brand-950 dark:text-brand-200">
               {initials}
             </AvatarFallback>
           </Avatar>
@@ -99,7 +99,7 @@ export function CoiffeurCard({
 
       <CardContent className="p-5 pt-0 space-y-3">
         <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <MapPin className="h-3.5 w-3.5 shrink-0 text-pink-600" />
+          <MapPin className="h-3.5 w-3.5 shrink-0 text-brand-600 dark:text-brand-400" />
           <span className="truncate">{coiffeur.address}</span>
         </div>
 
@@ -107,7 +107,7 @@ export function CoiffeurCard({
       </CardContent>
 
       <CardFooter className="p-5 pt-0 flex items-center justify-between border-t border-border/40 mt-3 pt-3">
-        <div className="text-sm font-semibold tracking-wider text-pink-700 dark:text-pink-400">
+        <div className="text-sm font-semibold tracking-wider text-brand-700 dark:text-brand-400">
           <span aria-label={`Price level: ${coiffeur.priceLevel} of 4`}>
             {priceLevelString}
           </span>
@@ -119,7 +119,7 @@ export function CoiffeurCard({
               asChild
               variant="outline"
               size="icon"
-              className="h-8 w-8 rounded-full hover:bg-pink-50 hover:text-pink-600 hover:border-pink-300 dark:hover:bg-pink-950"
+              className="h-8 w-8 rounded-full hover:bg-brand-50 hover:text-brand-600 hover:border-brand-300 dark:hover:bg-brand-950"
             >
               <a
                 href={`tel:${coiffeur.phone}`}
@@ -136,7 +136,7 @@ export function CoiffeurCard({
               asChild
               variant="outline"
               size="icon"
-              className="h-8 w-8 rounded-full hover:bg-pink-50 hover:text-pink-600 hover:border-pink-300 dark:hover:bg-pink-950"
+              className="h-8 w-8 rounded-full hover:bg-brand-50 hover:text-brand-600 hover:border-brand-300 dark:hover:bg-brand-950"
             >
               <a
                 href={`mailto:${coiffeur.contactEmail}`}

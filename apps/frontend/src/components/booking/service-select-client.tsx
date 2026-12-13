@@ -43,10 +43,10 @@ function ServiceRow({
       onClick={() => onToggle(service.id)}
       className={cn(
         "w-full flex items-center gap-4 rounded-xl border p-4 text-left transition-all duration-200",
-        "hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-600 focus-visible:ring-offset-2",
+        "hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2",
         isSelected
-          ? "border-pink-600 bg-pink-50/50 dark:bg-pink-950/20"
-          : "border-border bg-card hover:border-pink-300 dark:hover:border-pink-800",
+          ? "border-brand-600 bg-brand-50/50 dark:bg-brand-950/20"
+          : "border-border bg-card hover:border-brand-300 dark:hover:border-brand-800",
       )}
     >
       {/* Checkbox */}
@@ -54,7 +54,7 @@ function ServiceRow({
         className={cn(
           "flex h-5 w-5 shrink-0 items-center justify-center rounded border-2 transition-colors",
           isSelected
-            ? "border-pink-600 bg-pink-600"
+            ? "border-brand-600 bg-brand-600"
             : "border-muted-foreground/40",
         )}
       >
@@ -252,7 +252,7 @@ export function ServiceSelectClient() {
           <span>Back to Coiffeurs</span>
         </button>
 
-        <div className="flex items-center gap-2 font-bold text-lg text-pink-600">
+        <div className="flex items-center gap-2 font-bold text-lg text-brand-600 dark:text-brand-400">
           <Scissors className="h-5 w-5" />
           <span>Coiffuerly</span>
         </div>
@@ -304,7 +304,7 @@ export function ServiceSelectClient() {
                   alt={coiffeur.displayName}
                 />
               )}
-              <AvatarFallback className="bg-pink-100 text-pink-800 font-semibold dark:bg-pink-950 dark:text-pink-200">
+              <AvatarFallback className="bg-brand-100 text-brand-800 font-semibold dark:bg-brand-950 dark:text-brand-200">
                 {initials}
               </AvatarFallback>
             </Avatar>
@@ -338,7 +338,7 @@ export function ServiceSelectClient() {
 
           {/* Summary */}
           {selectedServiceIds.size > 0 && (
-            <div className="rounded-xl border border-pink-200 bg-pink-50/50 dark:border-pink-900 dark:bg-pink-950/20 p-4 flex items-center justify-between">
+            <div className="rounded-xl border border-brand-200 bg-brand-50/50 dark:border-brand-900 dark:bg-brand-950/20 p-4 flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-foreground">
                   {selectedServiceIds.size} service
@@ -348,7 +348,7 @@ export function ServiceSelectClient() {
                   {formatDuration(totalDuration)} total
                 </p>
               </div>
-              <p className="text-lg font-bold text-pink-600">
+              <p className="text-lg font-bold text-brand-600 dark:text-brand-400">
                 {formatPrice(totalPrice)}
               </p>
             </div>
@@ -372,7 +372,7 @@ export function ServiceSelectClient() {
           type="button"
           onClick={handleNext}
           disabled={selectedServiceIds.size === 0}
-          className="gap-2 bg-pink-600 hover:bg-pink-700 text-white font-medium px-8 disabled:opacity-50 disabled:pointer-events-none"
+          className="gap-2 bg-brand-600 hover:bg-brand-700 text-white font-medium px-8 disabled:opacity-50 disabled:pointer-events-none"
         >
           Next
           <ArrowRight className="h-4 w-4" />

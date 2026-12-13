@@ -243,7 +243,7 @@ export default function AuthPage() {
 
                     <Button
                       type="submit"
-                      className="w-full h-10 bg-brand-600 hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-600 text-white shadow-lg transition-all duration-200"
+                      className="w-full h-10 bg-brand-600 hover:bg-brand-700 text-white shadow-lg transition-all duration-200"
                       disabled={loading}
                     >
                       {loading ? (
@@ -308,7 +308,7 @@ export default function AuthPage() {
                     />
                     <Button
                       type="submit"
-                      className="w-full h-10 bg-brand-600 hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-600 text-white shadow-lg transition-all duration-200"
+                      className="w-full h-10 bg-brand-600 hover:bg-brand-700 text-white shadow-lg transition-all duration-200"
                       disabled={loading}
                     >
                       {loading ? (
@@ -332,8 +332,8 @@ export default function AuthPage() {
       </Card>
 
       {/* Decorative elements */}
-      <div className="absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-purple-200/30 dark:bg-purple-900/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 right-0 translate-x-1/2 translate-y-1/2 w-96 h-96 bg-indigo-200/30 dark:bg-indigo-900/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-brand-200/30 dark:bg-brand-900/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 right-0 translate-x-1/2 translate-y-1/2 w-96 h-96 bg-brand-300/20 dark:bg-brand-800/10 rounded-full blur-3xl pointer-events-none" />
     </div>
   );
 }
