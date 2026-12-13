@@ -10,6 +10,7 @@ import { Loader2, Mail, Lock, User, ArrowRight, Scissors } from "lucide-react";
 
 import { getMessages } from "@/lib/i18n";
 import { signup, login } from "@/services/auth";
+import { notifyAuthChange } from "@/lib/auth-events";
 
 import { Button } from "@/ui/button";
 import { Card, CardContent, CardHeader } from "@/ui/card";
@@ -66,6 +67,12 @@ export default function AuthPage() {
         );
         return;
       }
+
+      localStorage.setItem("accessToken", data.data.login.accessToken);
+      localStorage.setItem("user", JSON.stringify(data.data.login.user));
+      localStorage.setItem("refreshToken", data.data.login.refreshToken);
+      notifyAuthChange();
+
       router.push(`/${locale}`);
     } catch (error) {
       console.error("Login error:", error);
@@ -107,6 +114,12 @@ export default function AuthPage() {
         );
         return;
       }
+
+      localStorage.setItem("accessToken", data.data.signup.accessToken);
+      localStorage.setItem("user", JSON.stringify(data.data.signup.user));
+      localStorage.setItem("refreshToken", data.data.signup.refreshToken);
+      notifyAuthChange();
+
       router.push(`/${locale}`);
     } catch (error) {
       console.error("Signup error:", error);

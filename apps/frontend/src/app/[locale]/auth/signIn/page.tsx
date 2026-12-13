@@ -10,6 +10,7 @@ import { Loader2, Mail, Lock, ArrowRight, Scissors } from "lucide-react";
 
 import { getMessages } from "@/lib/i18n";
 import { login } from "@/services/auth";
+import { notifyAuthChange } from "@/lib/auth-events";
 
 import { Button } from "@/ui/button";
 import {
@@ -72,6 +73,7 @@ export default function SignInPage() {
       localStorage.setItem("accessToken", data.data.login.accessToken);
       localStorage.setItem("user", JSON.stringify(data.data.login.user));
       localStorage.setItem("refreshToken", data.data.login.refreshToken);
+      notifyAuthChange();
 
       router.push(`/${locale}?welcome=true`);
     } catch (error) {

@@ -1,11 +1,12 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { Moon, Sun, Settings, LogOut } from "lucide-react";
 import { useTheme } from "next-themes";
-import { useParams, useRouter } from "next/navigation";
+import { useParams, usePathname, useRouter } from "next/navigation";
 import { Button } from "@/ui/button";
 import Link from "next/link";
+import { AUTH_CHANGE_EVENT, notifyAuthChange } from "@/lib/auth-events";
 
 interface User {
   firstName?: string;
@@ -17,24 +18,47 @@ export default function NavbarActions() {
   const [mounted, setMounted] = useState(false);
   const { setTheme, resolvedTheme } = useTheme();
   const { locale } = useParams<{ locale: string }>();
+  const pathname = usePathname();
   const router = useRouter();
   const [user, setUser] = useState<User | null>(null);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
-  // Fix hydration mismatch by only rendering the toggle after mounting
-  useEffect(() => {
-    setMounted(true);
-
+  const readStoredUser = useCallback(() => {
     const storedUser = localStorage.getItem("user");
-    if (storedUser) {
-      try {
-        setUser(JSON.parse(storedUser));
-      } catch (error) {
-        console.error("Error parsing stored user data:", error);
-      }
+    if (!storedUser) {
+      setUser(null);
+      return;
+    }
+
+    try {
+      setUser(JSON.parse(storedUser));
+    } catch (error) {
+      console.error("Error parsing stored user data:", error);
+      setUser(null);
     }
   }, []);
+
+  // Fix hydration mismatch by only rendering the toggle after mounting.
+  // Re-read the session whenever the route changes so a login redirect is
+  // reflected immediately in the navbar.
+  useEffect(() => {
+    setMounted(true);
+    readStoredUser();
+  }, [readStoredUser, pathname]);
+
+  // Keep multiple tabs/components in sync when the session changes.
+  useEffect(() => {
+    const syncUser = () => readStoredUser();
+
+    window.addEventListener(AUTH_CHANGE_EVENT, syncUser);
+    window.addEventListener("storage", syncUser);
+
+    return () => {
+      window.removeEventListener(AUTH_CHANGE_EVENT, syncUser);
+      window.removeEventListener("storage", syncUser);
+    };
+  }, [readStoredUser]);
 
   // Close the dropdown when clicking outside of it or pressing Escape.
   useEffect(() => {
@@ -68,6 +92,8 @@ export default function NavbarActions() {
     localStorage.removeItem("accessToken");
     localStorage.removeItem("refreshToken");
     localStorage.removeItem("user");
+    localStorage.removeItem("coiffuerly_user");
+    notifyAuthChange();
     setUser(null);
     setIsMenuOpen(false);
     router.push(`/${locale}`);
