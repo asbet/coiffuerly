@@ -38,13 +38,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     // Check for stored user data on mount
-    const storedUser = localStorage.getItem("salonbook_user");
+    const storedUser = localStorage.getItem("coiffuerly_user");
     if (storedUser) {
       try {
         setUser(JSON.parse(storedUser));
       } catch (error) {
         console.error("Error parsing stored user data:", error);
-        localStorage.removeItem("salonbook_user");
+        localStorage.removeItem("coiffuerly_user");
       }
     }
     setIsLoading(false);
@@ -87,7 +87,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             };
 
       setUser(mockUser);
-      localStorage.setItem("salonbook_user", JSON.stringify(mockUser));
+      localStorage.setItem("coiffuerly_user", JSON.stringify(mockUser));
     } catch {
       throw new Error("Login failed");
     } finally {
@@ -117,7 +117,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       };
 
       setUser(newUser);
-      localStorage.setItem("salonbook_user", JSON.stringify(newUser));
+      localStorage.setItem("coiffuerly_user", JSON.stringify(newUser));
     } catch {
       throw new Error("Signup failed");
     } finally {
@@ -127,7 +127,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const logout = () => {
     setUser(null);
-    localStorage.removeItem("salonbook_user");
+    localStorage.removeItem("coiffuerly_user");
   };
 
   return (

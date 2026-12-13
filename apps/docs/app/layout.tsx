@@ -10,7 +10,7 @@ import { Footer } from "@/components/footer";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "SalonBook - Professional Hair Salon Booking Platform",
+  title: "Coiffuerly - Professional Hair Salon Booking Platform",
   description:
     "Book appointments with top-rated coiffeurs in your area. Easy booking, reviews, and professional hair services.",
   keywords: "salon, hair, coiffeur, booking, appointments, haircut, styling",

@@ -7,7 +7,7 @@ export default function Brand() {
       <Scissors className="h-8 w-8 text-brand-600 dark:text-brand-400" />
 
       <span className="text-xl font-bold text-brand-600 dark:text-brand-600">
-        SalonBook
+        Coiffuerly
       </span>
     </div>
   );

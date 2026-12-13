@@ -4,7 +4,7 @@
         "requiredPassword": "Password is required",
         "signin": {
             "title": "Sign In to Your Account",
-            "description": "Welcome to SalonBook. Please sign in to continue.",
+            "description": "Welcome to Coiffuerly. Please sign in to continue.",
             "invalidMailOrPassword": "Invalid email or password."
         },
         "signup": {

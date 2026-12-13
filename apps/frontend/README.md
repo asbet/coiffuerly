@@ -42,7 +42,7 @@ A modern, full-stack Next.js application for booking appointments with professio
 ## 📁 Project Structure
 
 \`\`\`
-salonbook-app/
+coiffuerly-app/
 ├── app/ # Next.js App Router
 │ ├── auth/ # Authentication pages
 │ ├── book/ # Booking flow

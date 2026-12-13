@@ -10,7 +10,7 @@ export function Footer() {
           <div className="lg:col-span-1">
             <div className="flex items-center space-x-2 mb-4">
               <Scissors className="h-8 w-8 text-brand-400" />
-              <span className="text-xl font-bold">SalonBook</span>
+              <span className="text-xl font-bold">Coiffuerly</span>
             </div>
             <p className="text-gray-400 mb-4 leading-relaxed">
               The easiest way to book your perfect haircut with top-rated coiffeurs in your area.
@@ -58,13 +58,13 @@ export function Footer() {
               </li>
               <li className="flex items-center space-x-2">
                 <Mail className="h-4 w-4" />
-                <span>hello@salonbook.com</span>
+                <span>hello@coiffuerly.com</span>
               </li>
             </ul>
           </div>
         </div>
         <div className="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
-          <p>© {new Date().getFullYear()} SalonBook. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Coiffuerly. All rights reserved.</p>
         </div>
       </div>
     </footer>
