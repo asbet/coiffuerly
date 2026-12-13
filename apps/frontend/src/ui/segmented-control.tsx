@@ -1,10 +1,19 @@
 "use client";
 
+import { useId } from "react";
 import { motion } from "framer-motion";
+import type { LucideIcon } from "lucide-react";
+
 import { cn } from "@/utils";
 
+interface SegmentedControlOption {
+  label: string;
+  value: string;
+  icon?: LucideIcon;
+}
+
 interface SegmentedControlProps {
-  options: { label: string; value: string }[];
+  options: SegmentedControlOption[];
   value: string;
   onChange: (value: string) => void;
   className?: string;
@@ -16,38 +25,48 @@ export function SegmentedControl({
   onChange,
   className,
 }: SegmentedControlProps) {
+  const layoutId = useId();
+
   return (
     <div
       className={cn(
-        "relative flex w-full items-center rounded-lg p-1 transition-colors",
-        className ? className : "bg-gray-100 dark:bg-gray-800"
+        "relative flex w-full items-center rounded-lg bg-muted p-1 transition-colors",
+        className,
       )}
     >
-      {options.map((option) => (
-        <button
-          key={option.value}
-          onClick={() => onChange(option.value)}
-          className={cn(
-            "relative flex h-8 flex-1 items-center justify-center text-sm font-medium transition-all duration-200 focus:outline-none",
-            value === option.value
-              ? "text-gray-900 dark:text-white"
-              : "text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
-          )}
-        >
-          {value === option.value && (
-            <motion.div
-              layoutId="active-pill"
-              className="absolute inset-0 rounded-md bg-white dark:bg-gray-700 shadow-sm"
-              transition={{
-                type: "spring",
-                stiffness: 400,
-                damping: 30,
-              }}
-            />
-          )}
-          <span className="relative z-10">{option.label}</span>
-        </button>
-      ))}
+      {options.map((option) => {
+        const Icon = option.icon;
+        const isActive = value === option.value;
+
+        return (
+          <button
+            key={option.value}
+            type="button"
+            onClick={() => onChange(option.value)}
+            aria-pressed={isActive}
+            className={cn(
+              "relative flex h-8 flex-1 items-center justify-center gap-1.5 text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2",
+              isActive
+                ? "text-foreground"
+                : "text-muted-foreground hover:text-foreground",
+            )}
+          >
+            {isActive ? (
+              <motion.div
+                layoutId={layoutId}
+                className="absolute inset-0 rounded-md bg-background shadow-sm"
+                transition={{
+                  type: "spring",
+                  stiffness: 400,
+                  damping: 30,
+                }}
+              />
+            ) : null}
+            {Icon ? <Icon className="relative z-10 h-4 w-4" /> : null}
+            <span className="relative z-10">{option.label}</span>
+          </button>
+        );
+      })}
     </div>
   );
 }

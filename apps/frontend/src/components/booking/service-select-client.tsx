@@ -2,31 +2,23 @@
 
 import * as React from "react";
 import { useRouter, useSearchParams, useParams } from "next/navigation";
-import {
-  ArrowLeft,
-  ArrowRight,
-  Scissors,
-  AlertCircle,
-} from "lucide-react";
+import { ArrowLeft, Scissors, AlertCircle } from "lucide-react";
 import type { Coiffeur, Service } from "@repo/types";
 import { getCoiffeur } from "@/services/coiffeur";
-import { BookingSteps } from "@/components/booking/booking-steps";
-import { Avatar, AvatarImage, AvatarFallback } from "@/ui/avatar";
+import { BookingFooter, BookingPage } from "@/components/booking/booking-page";
+import { CoiffeurAvatar } from "@/components/booking/coiffeur-avatar";
+import { StateMessage } from "@/components/feedback/state-message";
+import { formatDuration, formatPrice } from "@/lib/format";
+import {
+  focusRing,
+  sectionDescription,
+  sectionHeading,
+  sectionTitle,
+  selectionSurface,
+} from "@/lib/ui";
 import { Button } from "@/ui/button";
 import { Skeleton } from "@/ui/skeleton";
 import { cn } from "@/utils";
-
-function formatDuration(minutes: number): string {
-  if (minutes < 60) return `${minutes} min`;
-  const hours = Math.floor(minutes / 60);
-  const remaining = minutes % 60;
-  if (remaining === 0) return `${hours}h`;
-  return `${hours}h ${remaining}min`;
-}
-
-function formatPrice(priceCents: number): string {
-  return `$${(priceCents / 100).toFixed(0)}`;
-}
 
 function ServiceRow({
   service,
@@ -42,11 +34,9 @@ function ServiceRow({
       type="button"
       onClick={() => onToggle(service.id)}
       className={cn(
-        "w-full flex items-center gap-4 rounded-xl border p-4 text-left transition-all duration-200",
-        "hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2",
-        isSelected
-          ? "border-brand-600 bg-brand-50/50 dark:bg-brand-950/20"
-          : "border-border bg-card hover:border-brand-300 dark:hover:border-brand-800",
+        "flex w-full items-center gap-4 rounded-xl p-4 text-left transition-all duration-200 hover:shadow-sm",
+        focusRing,
+        selectionSurface(isSelected),
       )}
     >
       {/* Checkbox */}
@@ -96,22 +86,22 @@ function ServiceRow({
 
 function ServiceSelectSkeleton() {
   return (
-    <div className="w-full max-w-2xl mx-auto space-y-4">
+    <div className="mx-auto w-full max-w-2xl space-y-4">
       {/* Coiffeur header skeleton */}
-      <div className="rounded-xl border p-4 flex items-center gap-4">
+      <div className="flex items-center gap-4 rounded-xl border p-4">
         <Skeleton className="h-12 w-12 rounded-full" />
         <div className="flex-1 space-y-2">
           <Skeleton className="h-5 w-40" />
           <Skeleton className="h-4 w-28" />
         </div>
-        <div className="text-right space-y-2">
-          <Skeleton className="h-4 w-24 ml-auto" />
-          <Skeleton className="h-4 w-16 ml-auto" />
+        <div className="space-y-2 text-right">
+          <Skeleton className="ml-auto h-4 w-24" />
+          <Skeleton className="ml-auto h-4 w-16" />
         </div>
       </div>
       {/* Service rows skeleton */}
       {Array.from({ length: 5 }).map((_, i) => (
-        <div key={i} className="rounded-xl border p-4 flex items-center gap-4">
+        <div key={i} className="flex items-center gap-4 rounded-xl border p-4">
           <Skeleton className="h-5 w-5 rounded" />
           <Skeleton className="h-8 w-8 rounded-full" />
           <div className="flex-1 space-y-2">
@@ -215,81 +205,56 @@ export function ServiceSelectClient() {
     );
   };
 
-  const initials = coiffeur
-    ? coiffeur.displayName
-        .split(" ")
-        .map((part) => part[0])
-        .filter(Boolean)
-        .join("")
-        .toUpperCase()
-        .slice(0, 2) || "C"
-    : "";
-
   // Calculate summary
   const selectedServices = coiffeur
     ? coiffeur.services.filter((s) => selectedServiceIds.has(s.id))
     : [];
-  const totalPrice = selectedServices.reduce(
-    (sum, s) => sum + s.priceCents,
-    0,
-  );
+  const totalPrice = selectedServices.reduce((sum, s) => sum + s.priceCents, 0);
   const totalDuration = selectedServices.reduce(
     (sum, s) => sum + s.durationMin,
     0,
   );
 
   return (
-    <div className="w-full max-w-5xl mx-auto py-8 px-4 sm:px-6 lg:px-8 space-y-8">
-      {/* Header */}
-      <header className="flex items-center justify-between border-b pb-4">
-        <button
-          type="button"
-          onClick={handlePrevious}
-          className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-          aria-label="Back to coiffeurs"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          <span>Back to Coiffeurs</span>
-        </button>
-
-        <div className="flex items-center gap-2 font-bold text-lg text-brand-600 dark:text-brand-400">
-          <Scissors className="h-5 w-5" />
-          <span>Coiffuerly</span>
-        </div>
-      </header>
-
-      {/* Booking progress steps */}
-      <BookingSteps currentStep={2} />
-
-      {/* Content */}
+    <BookingPage
+      currentStep={2}
+      onBack={handlePrevious}
+      backLabel="Back to Coiffeurs"
+      backAriaLabel="Back to coiffeurs"
+      footer={
+        <BookingFooter
+          onPrevious={handlePrevious}
+          onNext={handleNext}
+          nextDisabled={selectedServiceIds.size === 0}
+        />
+      }
+    >
       {isLoading ? (
         <ServiceSelectSkeleton />
       ) : error ? (
-        <div className="rounded-2xl border bg-card p-12 text-center space-y-4 max-w-xl mx-auto">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-red-100 text-red-600 dark:bg-red-950/60 dark:text-red-400">
-            <AlertCircle className="h-8 w-8" />
-          </div>
-          <div className="space-y-2">
-            <h2 className="text-xl font-bold text-foreground">Error</h2>
-            <p className="text-muted-foreground text-sm">{error}</p>
-          </div>
-          <Button
-            variant="outline"
-            onClick={handlePrevious}
-            className="gap-2"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Go Back
-          </Button>
-        </div>
+        <StateMessage
+          icon={AlertCircle}
+          tone="error"
+          size="lg"
+          title="Error"
+          description={error}
+          action={
+            <Button
+              variant="outline"
+              onClick={handlePrevious}
+              className="gap-2"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              Go Back
+            </Button>
+          }
+        />
       ) : coiffeur ? (
-        <div className="w-full max-w-2xl mx-auto space-y-4">
+        <div className="mx-auto w-full max-w-2xl space-y-4">
           {/* Step heading */}
-          <div className="space-y-1">
-            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
-              Select Services
-            </h2>
-            <p className="text-sm text-muted-foreground">
+          <div className={sectionHeading}>
+            <h2 className={sectionTitle}>Select Services</h2>
+            <p className={sectionDescription}>
               Choose the services you&apos;d like to book with{" "}
               {coiffeur.displayName}.
             </p>
@@ -297,17 +262,7 @@ export function ServiceSelectClient() {
 
           {/* Coiffeur info card */}
           <div className="flex items-center gap-4 rounded-xl border bg-card p-4">
-            <Avatar className="h-12 w-12 border-2 border-border/60">
-              {coiffeur.avatarUrl && (
-                <AvatarImage
-                  src={coiffeur.avatarUrl}
-                  alt={coiffeur.displayName}
-                />
-              )}
-              <AvatarFallback className="bg-brand-100 text-brand-800 font-semibold dark:bg-brand-950 dark:text-brand-200">
-                {initials}
-              </AvatarFallback>
-            </Avatar>
+            <CoiffeurAvatar coiffeur={coiffeur} size="md" />
             <div className="min-w-0 flex-1">
               <p className="font-semibold text-foreground">
                 {coiffeur.displayName}
@@ -338,7 +293,7 @@ export function ServiceSelectClient() {
 
           {/* Summary */}
           {selectedServiceIds.size > 0 && (
-            <div className="rounded-xl border border-brand-200 bg-brand-50/50 dark:border-brand-900 dark:bg-brand-950/20 p-4 flex items-center justify-between">
+            <div className="flex items-center justify-between rounded-xl border border-brand-200 bg-brand-50/50 p-4 dark:border-brand-900 dark:bg-brand-950/20">
               <div>
                 <p className="text-sm font-medium text-foreground">
                   {selectedServiceIds.size} service
@@ -348,37 +303,13 @@ export function ServiceSelectClient() {
                   {formatDuration(totalDuration)} total
                 </p>
               </div>
-              <p className="text-lg font-bold text-brand-600 dark:text-brand-400">
+              <p className="text-lg font-bold text-brand">
                 {formatPrice(totalPrice)}
               </p>
             </div>
           )}
         </div>
       ) : null}
-
-      {/* Bottom navigation */}
-      <div className="flex items-center justify-between pt-6 border-t">
-        <Button
-          type="button"
-          variant="outline"
-          onClick={handlePrevious}
-          className="gap-2"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Previous
-        </Button>
-
-        <Button
-          type="button"
-          onClick={handleNext}
-          disabled={selectedServiceIds.size === 0}
-          className="gap-2 bg-brand-600 hover:bg-brand-700 text-white font-medium px-8 disabled:opacity-50 disabled:pointer-events-none"
-        >
-          Next
-          <ArrowRight className="h-4 w-4" />
-        </Button>
-      </div>
-    </div>
+    </BookingPage>
   );
 }
-

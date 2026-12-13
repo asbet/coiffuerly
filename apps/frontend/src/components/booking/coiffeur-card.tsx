@@ -2,17 +2,18 @@
 
 import * as React from "react";
 import type { Coiffeur } from "@repo/types";
-import {
-  Card,
-  CardHeader,
-  CardContent,
-  CardFooter,
-} from "@/ui/card";
-import { Avatar, AvatarImage, AvatarFallback } from "@/ui/avatar";
+import { Card, CardHeader, CardContent, CardFooter } from "@/ui/card";
 import { Button } from "@/ui/button";
 import { StarRating } from "./star-rating";
 import { ServiceBadges } from "./service-badges";
+import { CoiffeurAvatar } from "./coiffeur-avatar";
 import { MapPin, Phone, Mail, CheckCircle2 } from "lucide-react";
+import {
+  brandText,
+  compactIconButton,
+  focusRing,
+  selectionSurface,
+} from "@/lib/ui";
 import { cn } from "@/utils";
 
 interface CoiffeurCardProps {
@@ -26,15 +27,6 @@ export function CoiffeurCard({
   isSelected,
   onSelect,
 }: CoiffeurCardProps) {
-  const initials =
-    coiffeur.displayName
-      .split(" ")
-      .map((part) => part[0])
-      .filter(Boolean)
-      .join("")
-      .toUpperCase()
-      .slice(0, 2) || "C";
-
   const priceLevelString = "$".repeat(
     Math.max(1, Math.min(4, coiffeur.priceLevel || 2)),
   );
@@ -54,37 +46,27 @@ export function CoiffeurCard({
       onClick={() => onSelect(coiffeur.id)}
       onKeyDown={handleKeyDown}
       className={cn(
-        "relative max-w-none cursor-pointer transition-all duration-200 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2",
-        isSelected
-          ? "border-brand-600 ring-2 ring-brand-600 bg-brand-50/40 dark:bg-brand-950/20 shadow-md"
-          : "border-border hover:border-brand-300 dark:hover:border-brand-800 bg-card",
+        "relative cursor-pointer transition-all duration-200 hover:shadow-md",
+        focusRing,
+        selectionSurface(isSelected),
+        isSelected && "ring-2 ring-brand-600 shadow-md",
       )}
     >
       {isSelected && (
-        <div className="absolute right-3 top-3 text-brand-600 dark:text-brand-400">
+        <div className={cn("absolute right-3 top-3", brandText)}>
           <CheckCircle2 className="h-5 w-5 fill-brand-600 text-white dark:fill-brand-500" />
         </div>
       )}
 
       <CardHeader className="p-5 pb-3">
         <div className="flex items-start gap-3.5">
-          <Avatar className="h-14 w-14 border-2 border-border/60">
-            {coiffeur.avatarUrl && (
-              <AvatarImage
-                src={coiffeur.avatarUrl}
-                alt={coiffeur.displayName}
-              />
-            )}
-            <AvatarFallback className="bg-brand-100 text-brand-800 font-semibold dark:bg-brand-950 dark:text-brand-200">
-              {initials}
-            </AvatarFallback>
-          </Avatar>
+          <CoiffeurAvatar coiffeur={coiffeur} size="lg" />
 
           <div className="min-w-0 flex-1 pr-6">
-            <h3 className="font-semibold text-base sm:text-lg text-foreground truncate">
+            <h3 className="truncate text-base font-semibold text-foreground sm:text-lg">
               {coiffeur.displayName}
             </h3>
-            <p className="text-sm font-medium text-muted-foreground truncate">
+            <p className="truncate text-sm font-medium text-muted-foreground">
               {coiffeur.salonName}
             </p>
             <div className="mt-1">
@@ -97,16 +79,16 @@ export function CoiffeurCard({
         </div>
       </CardHeader>
 
-      <CardContent className="p-5 pt-0 space-y-3">
+      <CardContent className="space-y-3 p-5 pt-0">
         <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <MapPin className="h-3.5 w-3.5 shrink-0 text-brand-600 dark:text-brand-400" />
+          <MapPin className={cn("h-3.5 w-3.5 shrink-0", brandText)} />
           <span className="truncate">{coiffeur.address}</span>
         </div>
 
         <ServiceBadges services={coiffeur.services} />
       </CardContent>
 
-      <CardFooter className="p-5 pt-0 flex items-center justify-between border-t border-border/40 mt-3 pt-3">
+      <CardFooter className="mt-3 flex items-center justify-between border-t border-border/40 p-5 pt-3">
         <div className="text-sm font-semibold tracking-wider text-brand-700 dark:text-brand-400">
           <span aria-label={`Price level: ${coiffeur.priceLevel} of 4`}>
             {priceLevelString}
@@ -119,7 +101,7 @@ export function CoiffeurCard({
               asChild
               variant="outline"
               size="icon"
-              className="h-8 w-8 rounded-full hover:bg-brand-50 hover:text-brand-600 hover:border-brand-300 dark:hover:bg-brand-950"
+              className={compactIconButton}
             >
               <a
                 href={`tel:${coiffeur.phone}`}
@@ -136,7 +118,7 @@ export function CoiffeurCard({
               asChild
               variant="outline"
               size="icon"
-              className="h-8 w-8 rounded-full hover:bg-brand-50 hover:text-brand-600 hover:border-brand-300 dark:hover:bg-brand-950"
+              className={compactIconButton}
             >
               <a
                 href={`mailto:${coiffeur.contactEmail}`}
@@ -152,4 +134,3 @@ export function CoiffeurCard({
     </Card>
   );
 }
-
