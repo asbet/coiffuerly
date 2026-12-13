@@ -4,7 +4,7 @@
         "requiredPassword": "Şifre zorunludur",
         "signin": {
             "title": "Hesabınıza Giriş Yapın",
-            "description": "SalonBook'a hoş geldiniz. Lütfen devam etmek için giriş yapın.",
+            "description": "Coiffuerly'ye hoş geldiniz. Lütfen devam etmek için giriş yapın.",
             "invalidMailOrPassword": "Geçersiz e-posta veya şifre."
         },
         "signup": {

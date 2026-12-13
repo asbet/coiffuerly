@@ -31,7 +31,7 @@ export function BookingSteps({ currentStep, className }: BookingStepsProps) {
 
       <Progress
         value={progressPercent}
-        className="h-2 bg-pink-100 dark:bg-pink-950/40"
+        className="h-2 bg-brand-100 dark:bg-brand-950/40"
       />
 
       <div className="grid grid-cols-3 gap-2 pt-1 text-xs sm:text-sm">
@@ -44,7 +44,7 @@ export function BookingSteps({ currentStep, className }: BookingStepsProps) {
               key={step}
               className={cn(
                 "flex items-center gap-2 transition-colors",
-                isCurrent && "font-semibold text-pink-600 dark:text-pink-400",
+                isCurrent && "font-semibold text-brand-600 dark:text-brand-400",
                 isDone && "text-muted-foreground",
                 !isCurrent && !isDone && "text-muted-foreground/60",
               )}
@@ -53,9 +53,9 @@ export function BookingSteps({ currentStep, className }: BookingStepsProps) {
                 className={cn(
                   "flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold",
                   isCurrent &&
-                    "bg-pink-600 text-white shadow-sm shadow-pink-200 dark:shadow-none",
+                    "bg-brand-600 text-white shadow-sm shadow-brand-200 dark:shadow-none",
                   isDone &&
-                    "bg-pink-100 text-pink-700 dark:bg-pink-950 dark:text-pink-300",
+                    "bg-brand-100 text-brand-700 dark:bg-brand-950 dark:text-brand-300",
                   !isCurrent && !isDone && "bg-muted text-muted-foreground",
                 )}
               >

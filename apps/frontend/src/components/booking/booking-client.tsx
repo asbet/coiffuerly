@@ -76,7 +76,7 @@ export function BookingClient() {
           <span>Back</span>
         </button>
 
-        <div className="flex items-center gap-2 font-bold text-lg text-pink-600">
+        <div className="flex items-center gap-2 font-bold text-lg text-brand-600 dark:text-brand-400">
           <Scissors className="h-5 w-5" />
           <span>Coiffuerly</span>
         </div>
@@ -121,7 +121,7 @@ export function BookingClient() {
           type="button"
           onClick={handleNext}
           disabled={!selectedId}
-          className="gap-2 bg-pink-600 hover:bg-pink-700 text-white font-medium px-8 disabled:opacity-50 disabled:pointer-events-none"
+          className="gap-2 bg-brand-600 hover:bg-brand-700 text-white font-medium px-8 disabled:opacity-50 disabled:pointer-events-none"
         >
           Next
           <ArrowRight className="h-4 w-4" />

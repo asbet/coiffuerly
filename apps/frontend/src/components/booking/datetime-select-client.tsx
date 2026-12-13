@@ -324,7 +324,7 @@ export function DateTimeSelectClient({
           <div />
         )}
 
-        <div className="flex items-center gap-2 font-bold text-lg text-pink-600">
+        <div className="flex items-center gap-2 font-bold text-lg text-brand-600 dark:text-brand-400">
           <Scissors className="h-5 w-5" />
           <span>Coiffuerly</span>
         </div>
@@ -361,7 +361,7 @@ export function DateTimeSelectClient({
           </div>
 
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-pink-100 text-pink-800 dark:bg-pink-950 dark:text-pink-300">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-brand-100 text-brand-800 dark:bg-brand-950 dark:text-brand-300">
               <Sparkles className="h-3.5 w-3.5" />
               <span>Confirmed Appointment</span>
             </div>
@@ -386,7 +386,7 @@ export function DateTimeSelectClient({
             <p className="text-xs uppercase tracking-wider text-muted-foreground font-medium">
               Booking Reference
             </p>
-            <p className="text-lg font-mono font-bold text-pink-600">
+            <p className="text-lg font-mono font-bold text-brand-600 dark:text-brand-400">
               {bookingReference}
             </p>
           </div>
@@ -394,7 +394,7 @@ export function DateTimeSelectClient({
           {/* Receipt Breakdown Card */}
           <div className="rounded-2xl border bg-background/60 p-5 text-left space-y-4">
             <div className="flex items-center gap-3 border-b pb-3">
-              <CalendarIcon className="h-5 w-5 text-pink-600 shrink-0" />
+              <CalendarIcon className="h-5 w-5 text-brand-600 dark:text-brand-400 shrink-0" />
               <div>
                 <p className="text-xs text-muted-foreground">Date & Time</p>
                 <p className="text-sm font-semibold text-foreground">
@@ -404,7 +404,7 @@ export function DateTimeSelectClient({
             </div>
 
             <div className="flex items-center gap-3 border-b pb-3">
-              <MapPin className="h-5 w-5 text-pink-600 shrink-0" />
+              <MapPin className="h-5 w-5 text-brand-600 dark:text-brand-400 shrink-0" />
               <div>
                 <p className="text-xs text-muted-foreground">Salon Location</p>
                 <p className="text-sm font-semibold text-foreground">
@@ -415,7 +415,7 @@ export function DateTimeSelectClient({
 
             {coiffeur?.phone && (
               <div className="flex items-center gap-3 border-b pb-3">
-                <Phone className="h-5 w-5 text-pink-600 shrink-0" />
+                <Phone className="h-5 w-5 text-brand-600 dark:text-brand-400 shrink-0" />
                 <div>
                   <p className="text-xs text-muted-foreground">Salon Contact</p>
                   <p className="text-sm font-semibold text-foreground">
@@ -448,7 +448,7 @@ export function DateTimeSelectClient({
 
               <div className="border-t pt-3 mt-3 flex items-center justify-between text-base font-bold">
                 <span className="text-foreground">Total</span>
-                <span className="text-pink-600">{formatPrice(totalPrice)}</span>
+                <span className="text-brand-600 dark:text-brand-400">{formatPrice(totalPrice)}</span>
               </div>
             </div>
           </div>
@@ -467,7 +467,7 @@ export function DateTimeSelectClient({
             <Button
               type="button"
               onClick={handleGoHome}
-              className="flex-1 bg-pink-600 hover:bg-pink-700 text-white font-medium"
+              className="flex-1 bg-brand-600 hover:bg-brand-700 text-white font-medium"
             >
               Back to Home
             </Button>
@@ -504,7 +504,7 @@ export function DateTimeSelectClient({
               {/* 1. Date Selector */}
               <div className="space-y-3">
                 <div className="flex items-center gap-2">
-                  <CalendarIcon className="h-5 w-5 text-pink-600" />
+                  <CalendarIcon className="h-5 w-5 text-brand-600 dark:text-brand-400" />
                   <h3 className="font-semibold text-foreground text-base">
                     Select Date
                   </h3>
@@ -527,17 +527,17 @@ export function DateTimeSelectClient({
                         onClick={() => setSelectedDate(d.dateString)}
                         className={cn(
                           "flex flex-col items-center justify-center p-3 rounded-xl border text-center transition-all duration-150",
-                          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-600 focus-visible:ring-offset-2",
+                          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2",
                           isSelected
-                            ? "border-pink-600 bg-pink-600 text-white shadow-sm font-semibold shadow-pink-200 dark:shadow-none"
-                            : "border-border bg-card hover:border-pink-300 dark:hover:border-pink-800 text-foreground",
+                            ? "border-brand-600 bg-brand-600 text-white shadow-sm font-semibold shadow-brand-200 dark:shadow-none"
+                            : "border-border bg-card hover:border-brand-300 dark:hover:border-brand-800 text-foreground",
                         )}
                       >
                         <span
                           className={cn(
                             "text-xs uppercase tracking-wider",
                             isSelected
-                              ? "text-pink-100"
+                              ? "text-brand-100"
                               : "text-muted-foreground",
                           )}
                         >
@@ -550,7 +550,7 @@ export function DateTimeSelectClient({
                           className={cn(
                             "text-[10px]",
                             isSelected
-                              ? "text-pink-100"
+                              ? "text-brand-100"
                               : "text-muted-foreground",
                           )}
                         >
@@ -565,7 +565,7 @@ export function DateTimeSelectClient({
               {/* 2. Time Slot Selector */}
               <div className="space-y-4">
                 <div className="flex items-center gap-2">
-                  <Clock className="h-5 w-5 text-pink-600" />
+                  <Clock className="h-5 w-5 text-brand-600 dark:text-brand-400" />
                   <h3 className="font-semibold text-foreground text-base">
                     Select Time Slot
                   </h3>
@@ -577,7 +577,7 @@ export function DateTimeSelectClient({
                     return (
                       <div key={group.period} className="space-y-2">
                         <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-                          <GroupIcon className="h-3.5 w-3.5 text-pink-600" />
+                          <GroupIcon className="h-3.5 w-3.5 text-brand-600 dark:text-brand-400" />
                           <span>{group.label}</span>
                         </div>
 
@@ -598,10 +598,10 @@ export function DateTimeSelectClient({
                                 onClick={() => setSelectedTime(slot)}
                                 className={cn(
                                   "py-2.5 px-3 rounded-lg border text-sm font-medium transition-all text-center",
-                                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-600 focus-visible:ring-offset-2",
+                                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2",
                                   isSelected
-                                    ? "border-pink-600 bg-pink-600 text-white shadow-sm shadow-pink-200 dark:shadow-none font-semibold"
-                                    : "border-border bg-card text-foreground hover:border-pink-300 dark:hover:border-pink-800",
+                                    ? "border-brand-600 bg-brand-600 text-white shadow-sm shadow-brand-200 dark:shadow-none font-semibold"
+                                    : "border-border bg-card text-foreground hover:border-brand-300 dark:hover:border-brand-800",
                                 )}
                               >
                                 {slot}
@@ -632,7 +632,7 @@ export function DateTimeSelectClient({
                         alt={coiffeur.displayName}
                       />
                     )}
-                    <AvatarFallback className="bg-pink-100 text-pink-800 font-semibold dark:bg-pink-950 dark:text-pink-200 text-sm">
+                    <AvatarFallback className="bg-brand-100 text-brand-800 font-semibold dark:bg-brand-950 dark:text-brand-200 text-sm">
                       {initials}
                     </AvatarFallback>
                   </Avatar>
@@ -677,7 +677,7 @@ export function DateTimeSelectClient({
                     Schedule
                   </p>
                   {formattedDateTimeString ? (
-                    <div className="flex items-center gap-2 text-xs font-semibold text-pink-600 dark:text-pink-400 bg-pink-50 dark:bg-pink-950/30 p-2.5 rounded-lg border border-pink-200 dark:border-pink-900">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-950/30 p-2.5 rounded-lg border border-brand-200 dark:border-brand-900">
                       <CalendarIcon className="h-4 w-4 shrink-0" />
                       <span>{formattedDateTimeString}</span>
                     </div>
@@ -698,7 +698,7 @@ export function DateTimeSelectClient({
                   </div>
                   <div className="flex items-center justify-between text-sm font-bold pt-1">
                     <span className="text-foreground">Total Price</span>
-                    <span className="text-lg text-pink-600">
+                    <span className="text-lg text-brand-600 dark:text-brand-400">
                       {formatPrice(totalPrice)}
                     </span>
                   </div>
@@ -709,7 +709,7 @@ export function DateTimeSelectClient({
                   type="button"
                   onClick={handleConfirmBooking}
                   disabled={!selectedDate || !selectedTime || isSubmitting}
-                  className="w-full gap-2 bg-pink-600 hover:bg-pink-700 text-white font-medium py-3 disabled:opacity-50 disabled:pointer-events-none transition-all shadow-sm"
+                  className="w-full gap-2 bg-brand-600 hover:bg-brand-700 text-white font-medium py-3 disabled:opacity-50 disabled:pointer-events-none transition-all shadow-sm"
                 >
                   {isSubmitting ? (
                     <span>Confirming...</span>
@@ -740,7 +740,7 @@ export function DateTimeSelectClient({
               type="button"
               onClick={handleConfirmBooking}
               disabled={!selectedDate || !selectedTime || isSubmitting}
-              className="gap-2 bg-pink-600 hover:bg-pink-700 text-white font-medium px-8 disabled:opacity-50 disabled:pointer-events-none"
+              className="gap-2 bg-brand-600 hover:bg-brand-700 text-white font-medium px-8 disabled:opacity-50 disabled:pointer-events-none"
             >
               {isSubmitting ? "Confirming..." : "Confirm & Book"}
             </Button>

@@ -10,6 +10,7 @@ import { Loader2, Mail, Lock, User, ArrowRight, Scissors } from "lucide-react";
 
 import { getMessages } from "@/lib/i18n";
 import { signup } from "@/services/auth";
+import { notifyAuthChange } from "@/lib/auth-events";
 import { Role } from "@repo/types";
 
 import { Button } from "@/ui/button";
@@ -81,6 +82,7 @@ export default function SignupPage() {
       localStorage.setItem("accessToken", data.data.signup.accessToken);
       localStorage.setItem("user", JSON.stringify(data.data.signup.user));
       localStorage.setItem("refreshToken", data.data.signup.refreshToken);
+      notifyAuthChange();
 
       router.push(`/${locale}?welcome=true`);
     } catch (error) {
@@ -187,7 +189,7 @@ export default function SignupPage() {
 
               <Button
                 type="submit"
-                className="w-full h-10 bg-brand-600 hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-600 text-white shadow-lg transition-all duration-200"
+                className="w-full h-10 bg-brand-600 hover:bg-brand-700 text-white shadow-lg transition-all duration-200"
                 disabled={loading}
               >
                 {loading ? (
