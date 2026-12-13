@@ -1,0 +1,51 @@
+enum AppointmentStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}
+
+type AppointmentServiceItem {
+  id: ID!
+  serviceId: ID!
+  name: String!
+  durationMin: Int!
+  priceCents: Int!
+}
+
+type Appointment {
+  id: ID!
+  referenceCode: String!
+  coiffeur: Coiffeur!
+  services: [AppointmentServiceItem!]!
+  status: AppointmentStatus!
+  startTime: String!
+  endTime: String!
+  totalDurationMin: Int!
+  totalPriceCents: Int!
+  customerName: String
+  customerEmail: String
+  customerPhone: String
+  notes: String
+  createdAt: String!
+}
+
+input CreateAppointmentInput {
+  coiffeurId: ID!
+  serviceIds: [ID!]!
+  startTime: String!
+  customerName: String
+  customerEmail: String
+  customerPhone: String
+  notes: String
+}
+
+extend type Query {
+  appointment(id: ID, referenceCode: String): Appointment
+  appointments(coiffeurId: ID): [Appointment!]!
+}
+
+extend type Mutation {
+  createAppointment(input: CreateAppointmentInput!): Appointment!
+  cancelAppointment(id: ID!): Appointment!
+}

@@ -1,10 +1,12 @@
 import { env } from "@/lib/api-url";
+import { Role } from "@repo/types";
 
 export interface SignupValues {
   email: string;
   password: string;
   firstName: string;
   lastName: string;
+  role?: Role;
 }
 
 export async function signup(values: SignupValues, locale?: string) {

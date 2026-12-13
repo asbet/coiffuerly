@@ -1,7 +1,18 @@
+enum SignupRole {
+  USER
+  OWNER
+}
+
 type AuthResponse {
   user: User!
   accessToken: String!
   refreshToken: String!
+}
+
+enum Role {
+  USER
+  OWNER
+  ADMIN
 }
 
 type Mutation {
@@ -16,6 +27,7 @@ input SignUpInput {
   password: String!
   firstName: String
   lastName: String
+  role: SignupRole = USER
 }
 
 input LoginInput {

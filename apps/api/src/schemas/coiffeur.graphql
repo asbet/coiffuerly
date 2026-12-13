@@ -1,0 +1,26 @@
+type Service {
+  id: ID!
+  name: String!
+  durationMin: Int!
+  priceCents: Int!
+}
+
+type Coiffeur {
+  id: ID!
+  displayName: String!
+  salonName: String!
+  avatarUrl: String
+  address: String!
+  phone: String
+  contactEmail: String
+  priceLevel: Int!
+  ratingAvg: Float!
+  reviewCount: Int!
+  services: [Service!]!
+}
+
+extend type Query {
+  coiffeurs(take: Int = 20, skip: Int = 0): [Coiffeur!]!
+  coiffeur(id: ID!): Coiffeur
+}
+

@@ -73,7 +73,7 @@ export default function SignInPage() {
       localStorage.setItem("user", JSON.stringify(data.data.login.user));
       localStorage.setItem("refreshToken", data.data.login.refreshToken);
 
-      router.push(`/${locale}`);
+      router.push(`/${locale}?welcome=true`);
     } catch (error) {
       console.error("Login error:", error);
       setGlobalError(
