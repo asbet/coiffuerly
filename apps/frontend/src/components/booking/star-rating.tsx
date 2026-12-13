@@ -1,5 +1,6 @@
 import { Star } from "lucide-react";
 import { cn } from "@/utils";
+import { formatMessage, getMessages, type Messages } from "@/lib/i18n";
 
 interface StarRatingProps {
   rating: number;
@@ -7,6 +8,7 @@ interface StarRatingProps {
   className?: string;
   showScore?: boolean;
   reviewCount?: number;
+  messages?: Messages["booking"];
 }
 
 export function StarRating({
@@ -15,7 +17,9 @@ export function StarRating({
   className,
   showScore = true,
   reviewCount,
+  messages,
 }: StarRatingProps) {
+  const t = messages ?? getMessages("en").booking;
   const roundedRating = Math.round(rating);
 
   return (
@@ -47,10 +51,9 @@ export function StarRating({
       )}
       {typeof reviewCount === "number" && (
         <span className="text-xs text-muted-foreground">
-          ({reviewCount} reviews)
+          {formatMessage(t.reviews, { count: reviewCount })}
         </span>
       )}
     </div>
   );
 }
-

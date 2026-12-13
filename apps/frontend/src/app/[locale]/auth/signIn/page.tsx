@@ -6,7 +6,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import Link from "next/link";
-import { Loader2, Mail, Lock, ArrowRight, Scissors } from "lucide-react";
+import { Loader2, Mail, Lock, ArrowRight } from "lucide-react";
 
 import { getMessages } from "@/lib/i18n";
 import { login } from "@/services/auth";
@@ -136,7 +136,7 @@ export default function SignInPage() {
                 {loading ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Signing In...
+                    {t.auth.signin.signingIn}
                   </>
                 ) : (
                   <>
@@ -151,12 +151,12 @@ export default function SignInPage() {
 
         <CardFooter className="flex flex-col space-y-4 border-t border-[hsl(var(--social-border))] bg-slate-50/50 dark:bg-slate-950/20 p-6 rounded-b-xl">
           <div className="text-sm text-center text-slate-500 dark:text-slate-400">
-            Don&apos;t have an account?{" "}
+            {t.auth.signin.noAccount}{" "}
             <Link
               href={`/${locale}/auth/signup`}
               className="text-brand-600 dark:text-brand-400 font-semibold hover:underline transition-colors"
             >
-              Sign Up
+              {t.auth.signin.signUp}
             </Link>
           </div>
         </CardFooter>

@@ -8,11 +8,16 @@ import { getCoiffeurs } from "@/services/coiffeur";
 import { BookingSteps } from "@/components/booking/booking-steps";
 import { CoiffeurList } from "@/components/booking/coiffeur-list";
 import { Button } from "@/ui/button";
+import { getMessages } from "@/lib/i18n";
 
 export function BookingClient() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const initialCoiffeurId = searchParams.get("coiffeurId");
+  const params = useParams<{ locale?: string }>();
+  const locale = params?.locale;
+  const localePrefix = locale ? `/${locale}` : "";
+  const t = getMessages(locale);
 
   const [coiffeurs, setCoiffeurs] = React.useState<Coiffeur[]>([]);
   const [selectedId, setSelectedId] = React.useState<string | null>(
@@ -33,12 +38,12 @@ export function BookingClient() {
           ? err.message
           : typeof err === "object" && err !== null && "message" in err
             ? String((err as { message: unknown }).message)
-            : "Failed to load coiffeurs. Please try again.";
+            : getMessages(locale).booking.errors.loadCoiffeurs;
       setError(message);
     } finally {
       setIsLoading(false);
     }
-  }, []);
+  }, [locale]);
 
   React.useEffect(() => {
     fetchCoiffeursList();
@@ -47,10 +52,6 @@ export function BookingClient() {
   const handleSelect = (id: string) => {
     setSelectedId(id);
   };
-
-  const params = useParams<{ locale?: string }>();
-  const locale = params?.locale;
-  const localePrefix = locale ? `/${locale}` : "";
 
   const handleNext = () => {
     if (selectedId) {
@@ -70,10 +71,10 @@ export function BookingClient() {
           type="button"
           onClick={handlePrevious}
           className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-          aria-label="Back to home"
+          aria-label={t.common.back}
         >
           <ArrowLeft className="h-4 w-4" />
-          <span>Back</span>
+          <span>{t.common.back}</span>
         </button>
 
         <div className="flex items-center gap-2 font-bold text-lg text-brand-600 dark:text-brand-400">
@@ -83,15 +84,15 @@ export function BookingClient() {
       </header>
 
       {/* Booking progress steps */}
-      <BookingSteps currentStep={1} />
+      <BookingSteps currentStep={1} messages={t.booking} />
 
       {/* Main step heading */}
       <div className="space-y-1">
         <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
-          Choose Your Coiffeur
+          {t.booking.chooseCoiffeur}
         </h2>
         <p className="text-sm text-muted-foreground">
-          Select a salon or stylist below to explore services and book an appointment.
+          {t.booking.chooseCoiffeurDescription}
         </p>
       </div>
 
@@ -103,6 +104,7 @@ export function BookingClient() {
         isLoading={isLoading}
         error={error}
         onRetry={fetchCoiffeursList}
+        messages={t.booking}
       />
 
       {/* Bottom navigation buttons */}
@@ -114,7 +116,7 @@ export function BookingClient() {
           className="gap-2"
         >
           <ArrowLeft className="h-4 w-4" />
-          Previous
+          {t.common.previous}
         </Button>
 
         <Button
@@ -123,7 +125,7 @@ export function BookingClient() {
           disabled={!selectedId}
           className="gap-2 bg-brand-600 hover:bg-brand-700 text-white font-medium px-8 disabled:opacity-50 disabled:pointer-events-none"
         >
-          Next
+          {t.common.next}
           <ArrowRight className="h-4 w-4" />
         </Button>
       </div>

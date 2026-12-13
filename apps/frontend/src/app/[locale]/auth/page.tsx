@@ -6,7 +6,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { motion, AnimatePresence } from "framer-motion";
-import { Loader2, Mail, Lock, User, ArrowRight, Scissors } from "lucide-react";
+import { Loader2, Mail, Lock, User, ArrowRight } from "lucide-react";
 
 import { getMessages } from "@/lib/i18n";
 import { signup, login } from "@/services/auth";
@@ -32,6 +32,7 @@ export default function AuthPage() {
   const [loading, setLoading] = useState(false);
   const [globalError, setGlobalError] = useState<string | null>(null);
   const messages = getMessages(locale);
+  const t = messages;
 
   const loginSchema = createLoginSchema(messages);
   const signupSchema = createSignupSchema(messages);
@@ -145,8 +146,8 @@ export default function AuthPage() {
           <div className="p-1 bg-gray-100 dark:bg-gray-800 rounded-lg">
             <SegmentedControl
               options={[
-                { label: "Sign In", value: "signin" },
-                { label: "Sign Up", value: "signup" },
+                { label: t.navbar.signIn, value: "signin" },
+                { label: t.auth.signin.signUp, value: "signup" },
               ]}
               value={mode}
               onChange={(val) => {
@@ -183,7 +184,7 @@ export default function AuthPage() {
             </div>
             <div className="relative flex justify-center text-xs uppercase">
               <span className="bg-[hsl(var(--social-bg))] px-2 text-gray-500 dark:text-gray-400">
-                or continue with email
+                {t.auth.continueWithEmail}
               </span>
             </div>
           </div>
@@ -218,7 +219,7 @@ export default function AuthPage() {
                     <FormFieldItem
                       control={loginForm.control}
                       name="email"
-                      label="Email address"
+                      label={t.auth.signup.fields.email}
                       type="email"
                       placeholder="Email address"
                       icon={Mail}
@@ -226,7 +227,7 @@ export default function AuthPage() {
                     <FormFieldItem
                       control={loginForm.control}
                       name="password"
-                      label="Password"
+                      label={t.auth.signup.fields.password}
                       type="password"
                       placeholder="Password"
                       icon={Lock}
@@ -243,14 +244,14 @@ export default function AuthPage() {
                           htmlFor="remember-me"
                           className="text-sm text-gray-700 dark:text-gray-300"
                         >
-                          Remember me
+                          {t.auth.signin.rememberMe}
                         </label>
                       </div>
                       <button
                         type="button"
                         className="text-sm font-medium text-brand-600 hover:text-brand-500 dark:text-brand-400"
                       >
-                        Forgot password?
+                        {t.auth.signin.forgotPassword}
                       </button>
                     </div>
 
@@ -262,11 +263,11 @@ export default function AuthPage() {
                       {loading ? (
                         <>
                           <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                          Signing In...
+                          {t.auth.signin.signingIn}
                         </>
                       ) : (
                         <>
-                          Sign In
+                          {t.navbar.signIn}
                           <ArrowRight className="ml-2 h-4 w-4" />
                         </>
                       )}
@@ -290,7 +291,7 @@ export default function AuthPage() {
                     <FormFieldItem
                       control={signupForm.control}
                       name="name"
-                      label="Full Name"
+                      label={t.auth.signup.fields.name}
                       type="text"
                       placeholder="Full Name"
                       icon={User}
@@ -298,7 +299,7 @@ export default function AuthPage() {
                     <FormFieldItem
                       control={signupForm.control}
                       name="email"
-                      label="Email address"
+                      label={t.auth.signup.fields.email}
                       type="email"
                       placeholder="Email address"
                       icon={Mail}
@@ -306,7 +307,7 @@ export default function AuthPage() {
                     <FormFieldItem
                       control={signupForm.control}
                       name="password"
-                      label="Password"
+                      label={t.auth.signup.fields.password}
                       type="password"
                       placeholder="Password"
                       icon={Lock}
@@ -314,7 +315,7 @@ export default function AuthPage() {
                     <FormFieldItem
                       control={signupForm.control}
                       name="confirmPassword"
-                      label="Confirm Password"
+                      label={t.auth.signup.fields.confirmPassword}
                       type="password"
                       placeholder="Confirm Password"
                       icon={Lock}
@@ -327,11 +328,11 @@ export default function AuthPage() {
                       {loading ? (
                         <>
                           <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                          Creating...
+                          {t.auth.signup.creating}
                         </>
                       ) : (
                         <>
-                          Create Account
+                          {t.auth.signup.createAccount}
                           <ArrowRight className="ml-2 h-4 w-4" />
                         </>
                       )}

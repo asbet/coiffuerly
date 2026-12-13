@@ -14,18 +14,22 @@ import { StarRating } from "./star-rating";
 import { ServiceBadges } from "./service-badges";
 import { MapPin, Phone, Mail, CheckCircle2 } from "lucide-react";
 import { cn } from "@/utils";
+import { formatMessage, getMessages, type Messages } from "@/lib/i18n";
 
 interface CoiffeurCardProps {
   coiffeur: Coiffeur;
   isSelected: boolean;
   onSelect: (coiffeurId: string) => void;
+  messages?: Messages["booking"];
 }
 
 export function CoiffeurCard({
   coiffeur,
   isSelected,
   onSelect,
+  messages,
 }: CoiffeurCardProps) {
+  const t = messages ?? getMessages("en").booking;
   const initials =
     coiffeur.displayName
       .split(" ")
@@ -91,6 +95,7 @@ export function CoiffeurCard({
               <StarRating
                 rating={coiffeur.ratingAvg}
                 reviewCount={coiffeur.reviewCount}
+                messages={t}
               />
             </div>
           </div>
@@ -108,7 +113,7 @@ export function CoiffeurCard({
 
       <CardFooter className="p-5 pt-0 flex items-center justify-between border-t border-border/40 mt-3 pt-3">
         <div className="text-sm font-semibold tracking-wider text-brand-700 dark:text-brand-400">
-          <span aria-label={`Price level: ${coiffeur.priceLevel} of 4`}>
+          <span aria-label={formatMessage(t.priceLevel, { level: coiffeur.priceLevel })}>
             {priceLevelString}
           </span>
         </div>
@@ -123,7 +128,7 @@ export function CoiffeurCard({
             >
               <a
                 href={`tel:${coiffeur.phone}`}
-                aria-label={`Call ${coiffeur.displayName}`}
+                aria-label={formatMessage(t.call, { name: coiffeur.displayName })}
                 onClick={(e) => e.stopPropagation()}
               >
                 <Phone className="h-3.5 w-3.5" />
@@ -140,7 +145,7 @@ export function CoiffeurCard({
             >
               <a
                 href={`mailto:${coiffeur.contactEmail}`}
-                aria-label={`Email ${coiffeur.displayName}`}
+                aria-label={formatMessage(t.email, { name: coiffeur.displayName })}
                 onClick={(e) => e.stopPropagation()}
               >
                 <Mail className="h-3.5 w-3.5" />

@@ -15,6 +15,7 @@ import { Avatar, AvatarImage, AvatarFallback } from "@/ui/avatar";
 import { Button } from "@/ui/button";
 import { Skeleton } from "@/ui/skeleton";
 import { cn } from "@/utils";
+import { formatMessage, getMessages } from "@/lib/i18n";
 
 function formatDuration(minutes: number): string {
   if (minutes < 60) return `${minutes} min`;
@@ -131,6 +132,7 @@ export function ServiceSelectClient() {
   const params = useParams<{ locale?: string }>();
   const locale = params?.locale;
   const localePrefix = locale ? `/${locale}` : "";
+  const t = getMessages(locale);
 
   const coiffeurId = searchParams.get("coiffeurId");
   const initialServiceIds = searchParams.get("serviceIds");
@@ -150,7 +152,7 @@ export function ServiceSelectClient() {
   React.useEffect(() => {
     if (!coiffeurId) {
       setIsLoading(false);
-      setError("No coiffeur selected. Please go back and select one.");
+      setError(t.booking.errors.noCoiffeur);
       return;
     }
 
@@ -162,7 +164,7 @@ export function ServiceSelectClient() {
         const data = await getCoiffeur(coiffeurId!);
         if (cancelled) return;
         if (!data) {
-          setError("Coiffeur not found. Please go back and select another.");
+          setError(t.booking.errors.coiffeurNotFound);
           return;
         }
         setCoiffeur(data);
@@ -173,7 +175,7 @@ export function ServiceSelectClient() {
             ? err.message
             : typeof err === "object" && err !== null && "message" in err
               ? String((err as { message: unknown }).message)
-              : "Failed to load coiffeur details.";
+              : t.booking.errors.loadCoiffeur;
         setError(message);
       } finally {
         if (!cancelled) setIsLoading(false);
@@ -184,7 +186,7 @@ export function ServiceSelectClient() {
     return () => {
       cancelled = true;
     };
-  }, [coiffeurId]);
+  }, [coiffeurId, locale, t.booking.errors]);
 
   const handleToggle = (serviceId: string) => {
     setSelectedServiceIds((prev) => {
@@ -246,10 +248,10 @@ export function ServiceSelectClient() {
           type="button"
           onClick={handlePrevious}
           className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-          aria-label="Back to coiffeurs"
+          aria-label={t.booking.backToCoiffeurs}
         >
           <ArrowLeft className="h-4 w-4" />
-          <span>Back to Coiffeurs</span>
+          <span>{t.booking.backToCoiffeurs}</span>
         </button>
 
         <div className="flex items-center gap-2 font-bold text-lg text-brand-600 dark:text-brand-400">
@@ -259,7 +261,7 @@ export function ServiceSelectClient() {
       </header>
 
       {/* Booking progress steps */}
-      <BookingSteps currentStep={2} />
+      <BookingSteps currentStep={2} messages={t.booking} />
 
       {/* Content */}
       {isLoading ? (
@@ -270,7 +272,9 @@ export function ServiceSelectClient() {
             <AlertCircle className="h-8 w-8" />
           </div>
           <div className="space-y-2">
-            <h2 className="text-xl font-bold text-foreground">Error</h2>
+            <h2 className="text-xl font-bold text-foreground">
+              {t.common.error}
+            </h2>
             <p className="text-muted-foreground text-sm">{error}</p>
           </div>
           <Button
@@ -279,7 +283,7 @@ export function ServiceSelectClient() {
             className="gap-2"
           >
             <ArrowLeft className="h-4 w-4" />
-            Go Back
+            {t.common.goBack}
           </Button>
         </div>
       ) : coiffeur ? (
@@ -287,11 +291,12 @@ export function ServiceSelectClient() {
           {/* Step heading */}
           <div className="space-y-1">
             <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
-              Select Services
+              {t.booking.selectServices}
             </h2>
             <p className="text-sm text-muted-foreground">
-              Choose the services you&apos;d like to book with{" "}
-              {coiffeur.displayName}.
+              {formatMessage(t.booking.selectServicesDescription, {
+                name: coiffeur.displayName,
+              })}
             </p>
           </div>
 
@@ -321,7 +326,7 @@ export function ServiceSelectClient() {
           {/* Service list */}
           {coiffeur.services.length === 0 ? (
             <div className="rounded-xl border bg-card p-8 text-center text-muted-foreground">
-              This coiffeur has no services listed yet.
+              {t.booking.noServicesListed}
             </div>
           ) : (
             <div className="space-y-3">
@@ -341,11 +346,17 @@ export function ServiceSelectClient() {
             <div className="rounded-xl border border-brand-200 bg-brand-50/50 dark:border-brand-900 dark:bg-brand-950/20 p-4 flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-foreground">
-                  {selectedServiceIds.size} service
-                  {selectedServiceIds.size > 1 ? "s" : ""} selected
+                  {formatMessage(
+                    selectedServiceIds.size === 1
+                      ? t.booking.serviceSelected
+                      : t.booking.servicesSelected,
+                    { count: selectedServiceIds.size },
+                  )}
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  {formatDuration(totalDuration)} total
+                  {formatMessage(t.booking.totalDuration, {
+                    duration: formatDuration(totalDuration),
+                  })}
                 </p>
               </div>
               <p className="text-lg font-bold text-brand-600 dark:text-brand-400">
@@ -365,7 +376,7 @@ export function ServiceSelectClient() {
           className="gap-2"
         >
           <ArrowLeft className="h-4 w-4" />
-          Previous
+          {t.common.previous}
         </Button>
 
         <Button
@@ -374,7 +385,7 @@ export function ServiceSelectClient() {
           disabled={selectedServiceIds.size === 0}
           className="gap-2 bg-brand-600 hover:bg-brand-700 text-white font-medium px-8 disabled:opacity-50 disabled:pointer-events-none"
         >
-          Next
+          {t.common.next}
           <ArrowRight className="h-4 w-4" />
         </Button>
       </div>

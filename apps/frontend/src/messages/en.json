@@ -1,31 +1,173 @@
 {
-    "auth": {
-        "invalidMail": "Please enter a valid email address.",
-        "requiredPassword": "Password is required",
-        "signin": {
-            "title": "Sign In to Your Account",
-            "description": "Welcome to Coiffuerly. Please sign in to continue.",
-            "invalidMailOrPassword": "Invalid email or password."
-        },
-        "signup": {
-            "title": "Create an Account",
-            "description": "Join Coiffuerly today",
-            "fields": {
-                "name": "Full Name",
-                "email": "Email Address",
-                "password": "Password",
-                "confirmPassword": "Confirm Password",
-                "submit": "Sign Up"
-            },
-            "errors": {
-                "required": "This field is required",
-                "email": "Invalid email address",
-                "passwordLength": "Password must be at least 8 characters",
-                "passwordMatch": "Passwords do not match"
-            },
-            "alreadyHaveAccount": "Already have an account?",
-            "login": "Log in"
-        }
+  "common": {
+    "back": "Back",
+    "previous": "Previous",
+    "next": "Next",
+    "retry": "Retry",
+    "goBack": "Go Back",
+    "error": "Error",
+    "loading": "Loading...",
+    "notSignedIn": "Not signed in",
+    "language": "Language",
+    "theme": "Theme",
+    "account": "Account",
+    "settings": "Settings",
+    "logout": "Logout"
+  },
+  "navbar": {
+    "home": "Home",
+    "bookAppointment": "Book Appointment",
+    "signIn": "Sign In",
+    "openUserMenu": "Open user menu",
+    "toggleTheme": "Toggle theme"
+  },
+  "footer": {
+    "tagline": "The easiest way to book your perfect haircut with top-rated coiffeurs in your area.",
+    "services": "Services",
+    "findCoiffeurs": "Find Coiffeurs",
+    "bookAppointments": "Book Appointments",
+    "manageBookings": "Manage Bookings",
+    "reviewsRatings": "Reviews & Ratings",
+    "support": "Support",
+    "helpCenter": "Help Center",
+    "contactUs": "Contact Us",
+    "privacyPolicy": "Privacy Policy",
+    "termsOfService": "Terms of Service",
+    "contact": "Contact",
+    "address": "123 Beauty Street, City",
+    "phone": "+1 (555) 123-4567",
+    "email": "hello@coiffuerly.com",
+    "copyright": "All rights reserved.",
+    "instagram": "Instagram",
+    "facebook": "Facebook",
+    "twitter": "Twitter"
+  },
+  "home": {
+    "welcome": "Welcome to Coiffuerly 💇‍♀️"
+  },
+  "settings": {
+    "title": "Settings",
+    "description": "Manage how Coiffuerly looks and behaves for you.",
+    "appearance": "Appearance",
+    "appearanceDescription": "Choose a light or dark theme, or follow your system preference.",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+    "language": "Language",
+    "languageDescription": "Select the language used across the website.",
+    "account": "Account",
+    "accountDescription": "Your account details for this session.",
+    "name": "Name",
+    "email": "Email"
+  },
+  "booking": {
+    "title": "Book Appointment",
+    "stepOf": "Step {current} of {total}",
+    "steps": {
+      "selectCoiffeur": "Select Coiffeur",
+      "selectServices": "Select Services",
+      "chooseDateTime": "Choose Date & Time"
     },
-    "unknownError": "Something went wrong. Please try again later."
+    "chooseCoiffeur": "Choose Your Coiffeur",
+    "chooseCoiffeurDescription": "Select a salon or stylist below to explore services and book an appointment.",
+    "selectServices": "Select Services",
+    "selectServicesDescription": "Choose the services you'd like to book with {name}.",
+    "backToCoiffeurs": "Back to Coiffeurs",
+    "backToServices": "Back to Services",
+    "noServicesListed": "This coiffeur has no services listed yet.",
+    "serviceSelected": "{count} service selected",
+    "servicesSelected": "{count} services selected",
+    "totalDuration": "{duration} total",
+    "reviews": "({count} reviews)",
+    "priceLevel": "Price level: {level} of 4",
+    "call": "Call {name}",
+    "email": "Email {name}",
+    "loadingCoiffeurs": "Loading coiffeurs",
+    "somethingWentWrong": "Something went wrong",
+    "retry": "Retry",
+    "noCoiffeurs": "No coiffeurs available yet",
+    "noCoiffeursHint": "Please check back later or try refreshing the page.",
+    "errors": {
+      "noCoiffeur": "No coiffeur selected. Please go back and select one.",
+      "coiffeurNotFound": "Coiffeur not found. Please go back and select another.",
+      "loadCoiffeur": "Failed to load coiffeur details.",
+      "loadCoiffeurs": "Failed to load coiffeurs. Please try again.",
+      "noServices": "No services selected. Please go back and select at least one service.",
+      "confirm": "Failed to confirm appointment. Please choose another slot or try again."
+    },
+    "confirmed": {
+      "badge": "Confirmed Appointment",
+      "title": "You're All Set!",
+      "description": "Your appointment with {name} at {salon} has been successfully booked.",
+      "reference": "Booking Reference",
+      "dateTime": "Date & Time",
+      "location": "Salon Location",
+      "contact": "Salon Contact",
+      "bookedServices": "Booked Services",
+      "total": "Total",
+      "bookAnother": "Book Another Appointment",
+      "backHome": "Back to Home"
+    },
+    "chooseDateTime": "Choose Date & Time",
+    "chooseDateTimeDescription": "Select your preferred appointment date and time with {name}.",
+    "at": "at",
+    "selectDate": "Select Date",
+    "selectTimeSlot": "Select Time Slot",
+    "morning": "Morning",
+    "afternoon": "Afternoon",
+    "evening": "Evening",
+    "bookingSummary": "Booking Summary",
+    "services": "Services ({count})",
+    "schedule": "Schedule",
+    "pickTime": "Please pick a time slot",
+    "estDuration": "Est. Duration",
+    "totalPrice": "Total Price",
+    "bookAppointment": "Book Appointment",
+    "confirming": "Confirming...",
+    "confirmBook": "Confirm & Book",
+    "slot": "slot",
+    "availableDates": "Available appointment dates"
+  },
+  "auth": {
+    "invalidMail": "Please enter a valid email address.",
+    "requiredPassword": "Password is required",
+    "signin": {
+      "title": "Sign In to Your Account",
+      "description": "Welcome to Coiffuerly. Please sign in to continue.",
+      "invalidMailOrPassword": "Invalid email or password.",
+      "signingIn": "Signing In...",
+      "rememberMe": "Remember me",
+      "forgotPassword": "Forgot password?",
+      "noAccount": "Don't have an account?",
+      "signUp": "Sign Up"
+    },
+    "signup": {
+      "title": "Create an Account",
+      "description": "Join Coiffuerly today",
+      "joinAs": "I want to join as",
+      "customer": "Customer",
+      "coiffeur": "Coiffeur",
+      "creating": "Creating account...",
+      "createAccount": "Create Account",
+      "haveAccount": "Already have an account?",
+      "signIn": "Sign In",
+      "fields": {
+        "name": "Full Name",
+        "email": "Email Address",
+        "password": "Password",
+        "confirmPassword": "Confirm Password",
+        "submit": "Sign Up"
+      },
+      "errors": {
+        "required": "This field is required",
+        "email": "Invalid email address",
+        "passwordLength": "Password must be at least 8 characters",
+        "passwordMatch": "Passwords do not match"
+      },
+      "alreadyHaveAccount": "Already have an account?",
+      "login": "Log in"
+    },
+    "continueWithEmail": "or continue with email"
+  },
+  "unknownError": "Something went wrong. Please try again later."
 }

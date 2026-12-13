@@ -1,5 +1,6 @@
 "use client";
 
+import { useId } from "react";
 import { motion } from "framer-motion";
 import { cn } from "@/utils";
 
@@ -16,6 +17,8 @@ export function SegmentedControl({
   onChange,
   className,
 }: SegmentedControlProps) {
+  const activePillId = useId();
+
   return (
     <div
       className={cn(
@@ -36,7 +39,7 @@ export function SegmentedControl({
         >
           {value === option.value && (
             <motion.div
-              layoutId="active-pill"
+              layoutId={activePillId}
               className="absolute inset-0 rounded-md bg-white dark:bg-gray-700 shadow-sm"
               transition={{
                 type: "spring",

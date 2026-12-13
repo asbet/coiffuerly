@@ -1,31 +1,173 @@
 {
-    "auth": {
-        "invalidMail": "Lütfen geçerli bir e-posta adresi girin.",
-        "requiredPassword": "Şifre zorunludur",
-        "signin": {
-            "title": "Hesabınıza Giriş Yapın",
-            "description": "Coiffuerly'ye hoş geldiniz. Lütfen devam etmek için giriş yapın.",
-            "invalidMailOrPassword": "Geçersiz e-posta veya şifre."
-        },
-        "signup": {
-            "title": "Hesap Oluştur",
-            "description": "Bugün Coiffuerly'ye katılın",
-            "fields": {
-                "name": "Ad Soyad",
-                "email": "E-posta Adresi",
-                "password": "Şifre",
-                "confirmPassword": "Şifreyi Onayla",
-                "submit": "Kayıt Ol"
-            },
-            "errors": {
-                "required": "Bu alan zorunludur",
-                "email": "Geçersiz e-posta adresi",
-                "passwordLength": "Şifre en az 8 karakter olmalıdır",
-                "passwordMatch": "Şifreler eşleşmiyor"
-            },
-            "alreadyHaveAccount": "Zaten bir hesabınız var mı?",
-            "login": "Giriş yap"
-        }
+  "common": {
+    "back": "Geri",
+    "previous": "Önceki",
+    "next": "Sonraki",
+    "retry": "Tekrar dene",
+    "goBack": "Geri Dön",
+    "error": "Hata",
+    "loading": "Yükleniyor...",
+    "notSignedIn": "Giriş yapılmadı",
+    "language": "Dil",
+    "theme": "Tema",
+    "account": "Hesap",
+    "settings": "Ayarlar",
+    "logout": "Çıkış Yap"
+  },
+  "navbar": {
+    "home": "Ana Sayfa",
+    "bookAppointment": "Randevu Al",
+    "signIn": "Giriş Yap",
+    "openUserMenu": "Kullanıcı menüsünü aç",
+    "toggleTheme": "Temayı değiştir"
+  },
+  "footer": {
+    "tagline": "Bölgenizdeki en iyi kuaförlerle mükemmel saç kesiminizi ayırtmanın en kolay yolu.",
+    "services": "Hizmetler",
+    "findCoiffeurs": "Kuaför Bul",
+    "bookAppointments": "Randevu Al",
+    "manageBookings": "Randevuları Yönet",
+    "reviewsRatings": "Yorumlar ve Puanlar",
+    "support": "Destek",
+    "helpCenter": "Yardım Merkezi",
+    "contactUs": "Bize Ulaşın",
+    "privacyPolicy": "Gizlilik Politikası",
+    "termsOfService": "Kullanım Koşulları",
+    "contact": "İletişim",
+    "address": "123 Güzellik Caddesi, Şehir",
+    "phone": "+1 (555) 123-4567",
+    "email": "hello@coiffuerly.com",
+    "copyright": "Tüm hakları saklıdır.",
+    "instagram": "Instagram",
+    "facebook": "Facebook",
+    "twitter": "Twitter"
+  },
+  "home": {
+    "welcome": "Coiffuerly'ye Hoş Geldiniz 💇‍♀️"
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "description": "Coiffuerly'nin sizin için nasıl görüneceğini ve çalışacağını yönetin.",
+    "appearance": "Görünüm",
+    "appearanceDescription": "Açık veya koyu tema seçin ya da sistem tercihinizi takip edin.",
+    "light": "Açık",
+    "dark": "Koyu",
+    "system": "Sistem",
+    "language": "Dil",
+    "languageDescription": "Web sitesinde kullanılacak dili seçin.",
+    "account": "Hesap",
+    "accountDescription": "Bu oturum için hesap bilgileriniz.",
+    "name": "Ad",
+    "email": "E-posta"
+  },
+  "booking": {
+    "title": "Randevu Al",
+    "stepOf": "Adım {current} / {total}",
+    "steps": {
+      "selectCoiffeur": "Kuaför Seç",
+      "selectServices": "Hizmet Seç",
+      "chooseDateTime": "Tarih ve Saat Seç"
     },
-    "unknownError": "Bir şeyler yanlış gitti. Lütfen daha sonra tekrar deneyin."
+    "chooseCoiffeur": "Kuaförünüzü Seçin",
+    "chooseCoiffeurDescription": "Hizmetleri keşfetmek ve randevu almak için aşağıdan bir salon veya stilist seçin.",
+    "selectServices": "Hizmetleri Seçin",
+    "selectServicesDescription": "{name} ile ayırtmak istediğiniz hizmetleri seçin.",
+    "backToCoiffeurs": "Kuaförlere Dön",
+    "backToServices": "Hizmetlere Dön",
+    "noServicesListed": "Bu kuaförün henüz listelenmiş hizmeti yok.",
+    "serviceSelected": "{count} hizmet seçildi",
+    "servicesSelected": "{count} hizmet seçildi",
+    "totalDuration": "toplam {duration}",
+    "reviews": "({count} yorum)",
+    "priceLevel": "Fiyat seviyesi: 4 üzerinden {level}",
+    "call": "{name} kişisini ara",
+    "email": "{name} kişisine e-posta gönder",
+    "loadingCoiffeurs": "Kuaförler yükleniyor",
+    "somethingWentWrong": "Bir şeyler yanlış gitti",
+    "retry": "Tekrar dene",
+    "noCoiffeurs": "Henüz uygun kuaför yok",
+    "noCoiffeursHint": "Lütfen daha sonra tekrar kontrol edin veya sayfayı yenileyin.",
+    "errors": {
+      "noCoiffeur": "Kuaför seçilmedi. Lütfen geri dönüp bir tane seçin.",
+      "coiffeurNotFound": "Kuaför bulunamadı. Lütfen geri dönüp başka birini seçin.",
+      "loadCoiffeur": "Kuaför bilgileri yüklenemedi.",
+      "loadCoiffeurs": "Kuaförler yüklenemedi. Lütfen tekrar deneyin.",
+      "noServices": "Hizmet seçilmedi. Lütfen geri dönüp en az bir hizmet seçin.",
+      "confirm": "Randevu onaylanamadı. Lütfen başka bir saat seçin veya tekrar deneyin."
+    },
+    "confirmed": {
+      "badge": "Onaylanmış Randevu",
+      "title": "Her Şey Hazır!",
+      "description": "{name} ile {salon} adresindeki randevunuz başarıyla oluşturuldu.",
+      "reference": "Randevu Referansı",
+      "dateTime": "Tarih ve Saat",
+      "location": "Salon Konumu",
+      "contact": "Salon İletişimi",
+      "bookedServices": "Alınan Hizmetler",
+      "total": "Toplam",
+      "bookAnother": "Başka Randevu Al",
+      "backHome": "Ana Sayfaya Dön"
+    },
+    "chooseDateTime": "Tarih ve Saat Seçin",
+    "chooseDateTimeDescription": "{name} ile tercih ettiğiniz randevu tarihini ve saatini seçin.",
+    "at": "saat",
+    "selectDate": "Tarih Seçin",
+    "selectTimeSlot": "Saat Dilimi Seçin",
+    "morning": "Sabah",
+    "afternoon": "Öğleden Sonra",
+    "evening": "Akşam",
+    "bookingSummary": "Randevu Özeti",
+    "services": "Hizmetler ({count})",
+    "schedule": "Program",
+    "pickTime": "Lütfen bir saat dilimi seçin",
+    "estDuration": "Tahmini Süre",
+    "totalPrice": "Toplam Fiyat",
+    "bookAppointment": "Randevu Al",
+    "confirming": "Onaylanıyor...",
+    "confirmBook": "Onayla ve Ayırt",
+    "slot": "saat",
+    "availableDates": "Uygun randevu tarihleri"
+  },
+  "auth": {
+    "invalidMail": "Lütfen geçerli bir e-posta adresi girin.",
+    "requiredPassword": "Şifre zorunludur",
+    "signin": {
+      "title": "Hesabınıza Giriş Yapın",
+      "description": "Coiffuerly'ye hoş geldiniz. Lütfen devam etmek için giriş yapın.",
+      "invalidMailOrPassword": "Geçersiz e-posta veya şifre.",
+      "signingIn": "Giriş yapılıyor...",
+      "rememberMe": "Beni hatırla",
+      "forgotPassword": "Şifremi unuttum",
+      "noAccount": "Hesabınız yok mu?",
+      "signUp": "Kayıt Ol"
+    },
+    "signup": {
+      "title": "Hesap Oluştur",
+      "description": "Bugün Coiffuerly'ye katılın",
+      "joinAs": "Şu şekilde katılmak istiyorum:",
+      "customer": "Müşteri",
+      "coiffeur": "Kuaför",
+      "creating": "Hesap oluşturuluyor...",
+      "createAccount": "Hesap Oluştur",
+      "haveAccount": "Zaten bir hesabınız var mı?",
+      "signIn": "Giriş Yap",
+      "fields": {
+        "name": "Ad Soyad",
+        "email": "E-posta Adresi",
+        "password": "Şifre",
+        "confirmPassword": "Şifreyi Onayla",
+        "submit": "Kayıt Ol"
+      },
+      "errors": {
+        "required": "Bu alan zorunludur",
+        "email": "Geçersiz e-posta adresi",
+        "passwordLength": "Şifre en az 8 karakter olmalıdır",
+        "passwordMatch": "Şifreler eşleşmiyor"
+      },
+      "alreadyHaveAccount": "Zaten bir hesabınız var mı?",
+      "login": "Giriş yap"
+    },
+    "continueWithEmail": "veya e-posta ile devam edin"
+  },
+  "unknownError": "Bir şeyler yanlış gitti. Lütfen daha sonra tekrar deneyin."
 }

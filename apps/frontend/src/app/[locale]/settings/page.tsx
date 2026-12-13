@@ -15,6 +15,7 @@ import {
   CardTitle,
 } from "@/ui/card";
 import { SegmentedControl } from "@/ui/segmented-control";
+import { getMessages } from "@/lib/i18n";
 
 interface StoredUser {
   firstName?: string;
@@ -27,6 +28,7 @@ export default function SettingsPage() {
   const pathname = usePathname();
   const router = useRouter();
   const { theme, setTheme } = useTheme();
+  const t = getMessages(locale);
 
   const [mounted, setMounted] = useState(false);
   const [user, setUser] = useState<StoredUser | null>(null);
@@ -45,7 +47,15 @@ export default function SettingsPage() {
   }, []);
 
   const switchLocale = (nextLocale: string) => {
-    router.push(pathname.replace(`/${locale}`, `/${nextLocale}`));
+    if (nextLocale === locale) return;
+
+    const segments = pathname.split("/");
+    if (segments[1] === locale) {
+      segments[1] = nextLocale;
+      router.push(segments.join("/") || `/${nextLocale}`);
+    } else {
+      router.push(`/${nextLocale}${pathname}`);
+    }
   };
 
   const displayName = user
@@ -58,15 +68,15 @@ export default function SettingsPage() {
         <Button asChild variant="ghost" className="-ml-2 mb-2 gap-2">
           <Link href={`/${locale}`}>
             <ArrowLeft className="h-4 w-4" />
-            Back
+            {t.common.back}
           </Link>
         </Button>
 
         <h1 className="text-2xl font-bold tracking-tight text-foreground">
-          Settings
+          {t.settings.title}
         </h1>
         <p className="text-sm text-muted-foreground">
-          Manage how Coiffuerly looks and behaves for you.
+          {t.settings.description}
         </p>
       </div>
 
@@ -74,18 +84,18 @@ export default function SettingsPage() {
         <CardHeader>
           <div className="flex items-center gap-2">
             <Palette className="h-5 w-5 text-primary" />
-            <CardTitle>Appearance</CardTitle>
+            <CardTitle>{t.settings.appearance}</CardTitle>
           </div>
           <CardDescription>
-            Choose a light or dark theme, or follow your system preference.
+            {t.settings.appearanceDescription}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <SegmentedControl
             options={[
-              { label: "Light", value: "light" },
-              { label: "Dark", value: "dark" },
-              { label: "System", value: "system" },
+              { label: t.settings.light, value: "light" },
+              { label: t.settings.dark, value: "dark" },
+              { label: t.settings.system, value: "system" },
             ]}
             value={mounted ? (theme ?? "system") : "system"}
             onChange={setTheme}
@@ -97,10 +107,10 @@ export default function SettingsPage() {
         <CardHeader>
           <div className="flex items-center gap-2">
             <Globe className="h-5 w-5 text-primary" />
-            <CardTitle>Language</CardTitle>
+            <CardTitle>{t.settings.language}</CardTitle>
           </div>
           <CardDescription>
-            Select the language used across the website.
+            {t.settings.languageDescription}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -119,21 +129,21 @@ export default function SettingsPage() {
         <CardHeader>
           <div className="flex items-center gap-2">
             <User className="h-5 w-5 text-primary" />
-            <CardTitle>Account</CardTitle>
+            <CardTitle>{t.settings.account}</CardTitle>
           </div>
           <CardDescription>
-            Your account details for this session.
+            {t.settings.accountDescription}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-1 text-sm">
           <div className="flex items-center justify-between gap-4">
-            <span className="text-muted-foreground">Name</span>
+            <span className="text-muted-foreground">{t.settings.name}</span>
             <span className="font-medium text-foreground">
-              {displayName || "Not signed in"}
+              {displayName || t.common.notSignedIn}
             </span>
           </div>
           <div className="flex items-center justify-between gap-4">
-            <span className="text-muted-foreground">Email</span>
+            <span className="text-muted-foreground">{t.settings.email}</span>
             <span className="truncate font-medium text-foreground">
               {user?.email || "—"}
             </span>

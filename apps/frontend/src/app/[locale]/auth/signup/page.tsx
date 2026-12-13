@@ -121,7 +121,7 @@ export default function SignupPage() {
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
               <div className="space-y-2 mb-4">
                 <label className="text-sm font-medium leading-none text-slate-700 dark:text-slate-300">
-                  {locale === "tr" ? "Şu şekilde katılmak istiyorum:" : "I want to join as"}
+                  {t.joinAs}
                 </label>
                 <div className="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
                   <button
@@ -134,7 +134,7 @@ export default function SignupPage() {
                     }`}
                   >
                     <User className="w-4 h-4" />
-                    {locale === "tr" ? "Müşteri" : "Customer"}
+                    {t.customer}
                   </button>
                   <button
                     type="button"
@@ -146,7 +146,7 @@ export default function SignupPage() {
                     }`}
                   >
                     <Scissors className="w-4 h-4" />
-                    {locale === "tr" ? "Kuaför" : "Coiffeur"}
+                    {t.coiffeur}
                   </button>
                 </div>
               </div>
@@ -195,7 +195,7 @@ export default function SignupPage() {
                 {loading ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Creating account...
+                    {t.creating}
                   </>
                 ) : (
                   <>
@@ -210,12 +210,12 @@ export default function SignupPage() {
 
         <CardFooter className="flex flex-col space-y-4 border-t border-[hsl(var(--social-border))] bg-slate-50/50 dark:bg-slate-950/20 p-6 rounded-b-xl">
           <div className="text-sm text-center text-slate-500 dark:text-slate-400">
-            Already have an account?{" "}
+            {t.haveAccount}{" "}
             <Link
               href={`/${locale}/auth/signIn`}
               className="text-brand-600 dark:text-brand-400 font-semibold hover:underline transition-colors"
             >
-              Sign In
+              {t.signIn}
             </Link>
           </div>
         </CardFooter>

@@ -7,6 +7,7 @@ import { Skeleton } from "@/ui/skeleton";
 import { Button } from "@/ui/button";
 import { AlertCircle, RotateCcw, Store } from "lucide-react";
 import { Card } from "@/ui/card";
+import { getMessages, type Messages } from "@/lib/i18n";
 
 interface CoiffeurListProps {
   coiffeurs: Coiffeur[];
@@ -15,6 +16,7 @@ interface CoiffeurListProps {
   isLoading: boolean;
   error: Error | string | null;
   onRetry: () => void;
+  messages?: Messages["booking"];
 }
 
 export function CoiffeurList({
@@ -24,7 +26,10 @@ export function CoiffeurList({
   isLoading,
   error,
   onRetry,
+  messages,
 }: CoiffeurListProps) {
+  const t = messages ?? getMessages("en").booking;
+
   // 1. Loading State
   if (isLoading) {
     return (
@@ -32,7 +37,7 @@ export function CoiffeurList({
         className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
         data-testid="coiffeurs-loading"
         aria-busy="true"
-        aria-label="Loading coiffeurs"
+        aria-label={t.loadingCoiffeurs}
       >
         {Array.from({ length: 6 }).map((_, i) => (
           <Card key={i} className="max-w-none p-5 space-y-4">
@@ -64,7 +69,7 @@ export function CoiffeurList({
     const errorMessage =
       typeof error === "string"
         ? error
-        : error?.message || "Failed to load coiffeurs. Please try again.";
+        : error?.message || t.errors.loadCoiffeurs;
 
     return (
       <div
@@ -77,7 +82,7 @@ export function CoiffeurList({
         </div>
         <div className="space-y-1">
           <h3 className="font-semibold text-lg text-foreground">
-            Something went wrong
+            {t.somethingWentWrong}
           </h3>
           <p className="text-sm text-muted-foreground">{errorMessage}</p>
         </div>
@@ -87,7 +92,7 @@ export function CoiffeurList({
           className="gap-2 border-destructive/40 text-destructive hover:bg-destructive/10"
         >
           <RotateCcw className="h-4 w-4" />
-          Retry
+          {t.retry}
         </Button>
       </div>
     );
@@ -104,10 +109,10 @@ export function CoiffeurList({
           <Store className="h-6 w-6" />
         </div>
         <h3 className="font-semibold text-lg text-foreground">
-          No coiffeurs available yet
+          {t.noCoiffeurs}
         </h3>
         <p className="text-sm text-muted-foreground">
-          Please check back later or try refreshing the page.
+          {t.noCoiffeursHint}
         </p>
       </div>
     );
@@ -125,6 +130,7 @@ export function CoiffeurList({
           coiffeur={coiffeur}
           isSelected={selectedId === coiffeur.id}
           onSelect={onSelect}
+          messages={t}
         />
       ))}
     </div>

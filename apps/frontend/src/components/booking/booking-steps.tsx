@@ -1,30 +1,37 @@
 import { Progress } from "@/ui/progress";
 import { cn } from "@/utils";
 import { Check } from "lucide-react";
+import { formatMessage, getMessages, type Messages } from "@/lib/i18n";
 
 interface BookingStepsProps {
   currentStep: number;
   className?: string;
+  messages?: Messages["booking"];
 }
 
-const steps = [
-  { step: 1, title: "Select Coiffeur" },
-  { step: 2, title: "Select Services" },
-  { step: 3, title: "Choose Date & Time" },
-];
-
-export function BookingSteps({ currentStep, className }: BookingStepsProps) {
+export function BookingSteps({
+  currentStep,
+  className,
+  messages,
+}: BookingStepsProps) {
+  const t = messages ?? getMessages("en").booking;
   const progressPercent = (currentStep / 3) * 100;
+
+  const steps = [
+    { step: 1, title: t.steps.selectCoiffeur },
+    { step: 2, title: t.steps.selectServices },
+    { step: 3, title: t.steps.chooseDateTime },
+  ];
 
   return (
     <div className={cn("w-full space-y-4", className)}>
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-            Book Appointment
+            {t.title}
           </h1>
           <p className="text-sm text-muted-foreground mt-0.5">
-            Step {currentStep} of 3
+            {formatMessage(t.stepOf, { current: currentStep, total: 3 })}
           </p>
         </div>
       </div>
@@ -69,4 +76,3 @@ export function BookingSteps({ currentStep, className }: BookingStepsProps) {
     </div>
   );
 }
-
