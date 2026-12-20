@@ -41,7 +41,7 @@
     "seed": "tsx --env-file=.env prisma/seed.ts",
     "postinstall": "prisma generate",
     "build": "npx prisma generate && tsc -p tsconfig.build.json && node -e \"import('node:fs').then(fs => fs.cpSync('src/schemas', 'dist/schemas', { recursive: true }))\"",
-    "start": "node --env-file=.env dist/index.js"
+    "start": "node dist/index.js"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
