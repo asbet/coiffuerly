@@ -76,6 +76,17 @@ coiffuerly-app/
 
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Environment / Branch Strategy
+
+The web app and the Flutter app follow the same branch strategy:
+
+| Branch    | Environment | Backend GraphQL endpoint |
+|-----------|-------------|--------------------------|
+| `pre-main`| Pre-production | `https://coiffuerly-backend-pre-main.onrender.com/graphql` |
+| `main`    | Production     | `https://coiffuerly-backend.onrender.com/graphql` |
+
+`next.config.ts` resolves `NEXT_PUBLIC_API_URL` from the deployment branch (`RENDER_GIT_BRANCH`, `VERCEL_GIT_COMMIT_REF` or `GITHUB_REF_NAME`). You can force an environment with `NEXT_PUBLIC_APP_ENV=preprod|prod`, or override the URL locally with `NEXT_PUBLIC_API_URL` in `.env`.
+
 ## Getting Started
 
 First, run the development server:
