@@ -12,32 +12,29 @@ import {
   AlertCircle,
   MapPin,
   Phone,
-  Mail,
   Sun,
   Sunrise,
   Sunset,
 } from "lucide-react";
-import type { Coiffeur, Service, Appointment } from "@repo/types";
+import type { Coiffeur, Service } from "@repo/types";
 import { getCoiffeur } from "@/services/coiffeur";
 import { createAppointment } from "@/services/appointment";
-import { BookingSteps } from "@/components/booking/booking-steps";
-import { Avatar, AvatarImage, AvatarFallback } from "@/ui/avatar";
+import { BookingFooter, BookingPage } from "@/components/booking/booking-page";
+import { CoiffeurAvatar } from "@/components/booking/coiffeur-avatar";
+import { StateMessage } from "@/components/feedback/state-message";
+import { formatDuration, formatPrice } from "@/lib/format";
+import {
+  focusRing,
+  sectionDescription,
+  sectionHeading,
+  sectionTitle,
+  solidSelection,
+  summaryCard,
+} from "@/lib/ui";
 import { Button } from "@/ui/button";
 import { Card } from "@/ui/card";
 import { Skeleton } from "@/ui/skeleton";
 import { cn } from "@/utils";
-
-function formatDuration(minutes: number): string {
-  if (minutes < 60) return `${minutes} min`;
-  const hours = Math.floor(minutes / 60);
-  const remaining = minutes % 60;
-  if (remaining === 0) return `${hours}h`;
-  return `${hours}h ${remaining}min`;
-}
-
-function formatPrice(priceCents: number): string {
-  return `$${(priceCents / 100).toFixed(0)}`;
-}
 
 interface DateOption {
   dateString: string; // YYYY-MM-DD
@@ -95,7 +92,16 @@ const timeSlotGroups: TimeSlotGroup[] = [
     period: "afternoon",
     label: "Afternoon",
     icon: Sun,
-    slots: ["12:00", "12:30", "13:00", "13:30", "14:00", "14:30", "15:00", "15:30"],
+    slots: [
+      "12:00",
+      "12:30",
+      "13:00",
+      "13:30",
+      "14:00",
+      "14:30",
+      "15:00",
+      "15:30",
+    ],
   },
   {
     period: "evening",
@@ -107,24 +113,24 @@ const timeSlotGroups: TimeSlotGroup[] = [
 
 function DateTimeSelectSkeleton() {
   return (
-    <div className="w-full max-w-5xl mx-auto space-y-6">
-      <div className="rounded-xl border p-4 flex items-center gap-4">
+    <div className="mx-auto w-full max-w-5xl space-y-6">
+      <div className="flex items-center gap-4 rounded-xl border p-4">
         <Skeleton className="h-12 w-12 rounded-full" />
         <div className="flex-1 space-y-2">
           <Skeleton className="h-5 w-48" />
           <Skeleton className="h-4 w-32" />
         </div>
       </div>
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-2 space-y-6">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+        <div className="space-y-6 lg:col-span-2">
           <Skeleton className="h-6 w-36" />
-          <div className="grid grid-cols-4 sm:grid-cols-7 gap-2">
+          <div className="grid grid-cols-4 gap-2 sm:grid-cols-7">
             {Array.from({ length: 7 }).map((_, i) => (
               <Skeleton key={i} className="h-20 rounded-xl" />
             ))}
           </div>
           <Skeleton className="h-6 w-36" />
-          <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
+          <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
             {Array.from({ length: 8 }).map((_, i) => (
               <Skeleton key={i} className="h-10 rounded-lg" />
             ))}
@@ -138,11 +144,7 @@ function DateTimeSelectSkeleton() {
   );
 }
 
-export function DateTimeSelectClient({
-  confirmationDelayMs = 100,
-}: {
-  confirmationDelayMs?: number;
-} = {}) {
+export function DateTimeSelectClient() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const params = useParams<{ locale?: string }>();
@@ -171,8 +173,6 @@ export function DateTimeSelectClient({
   const [bookingReference, setBookingReference] = React.useState<string | null>(
     null,
   );
-  const [confirmedAppointment, setConfirmedAppointment] =
-    React.useState<Appointment | null>(null);
   const [bookingError, setBookingError] = React.useState<string | null>(null);
 
   React.useEffect(() => {
@@ -184,7 +184,9 @@ export function DateTimeSelectClient({
 
     if (!serviceIdsParam) {
       setIsLoading(false);
-      setError("No services selected. Please go back and select at least one service.");
+      setError(
+        "No services selected. Please go back and select at least one service.",
+      );
       return;
     }
 
@@ -264,7 +266,6 @@ export function DateTimeSelectClient({
         startTime: startTimeISO,
       });
 
-      setConfirmedAppointment(appointment);
       setBookingReference(appointment.referenceCode);
       setIsConfirmed(true);
     } catch (err: unknown) {
@@ -288,87 +289,77 @@ export function DateTimeSelectClient({
     router.push(`${localePrefix}/`);
   };
 
-  const initials = coiffeur
-    ? coiffeur.displayName
-        .split(" ")
-        .map((part) => part[0])
-        .filter(Boolean)
-        .join("")
-        .toUpperCase()
-        .slice(0, 2) || "C"
-    : "";
-
   const selectedDateObject = availableDates.find(
     (d) => d.dateString === selectedDate,
   );
 
-  const formattedDateTimeString = selectedDateObject && selectedTime
-    ? `${selectedDateObject.dayName}, ${selectedDateObject.monthName} ${selectedDateObject.dayNumber} at ${selectedTime}`
-    : null;
+  const formattedDateTimeString =
+    selectedDateObject && selectedTime
+      ? `${selectedDateObject.dayName}, ${selectedDateObject.monthName} ${selectedDateObject.dayNumber} at ${selectedTime}`
+      : null;
+
+  const showFooter = !isLoading && !error && !isConfirmed;
 
   return (
-    <div className="w-full max-w-5xl mx-auto py-8 px-4 sm:px-6 lg:px-8 space-y-8">
-      {/* Header */}
-      <header className="flex items-center justify-between border-b pb-4">
-        {!isConfirmed ? (
-          <button
-            type="button"
-            onClick={handlePrevious}
-            className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-            aria-label="Back to Services"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            <span>Back to Services</span>
-          </button>
-        ) : (
-          <div />
-        )}
-
-        <div className="flex items-center gap-2 font-bold text-lg text-brand-600 dark:text-brand-400">
-          <Scissors className="h-5 w-5" />
-          <span>Coiffuerly</span>
-        </div>
-      </header>
-
-      {/* Booking progress steps */}
-      <BookingSteps currentStep={3} />
-
-      {/* Content */}
+    <BookingPage
+      currentStep={3}
+      showBack={!isConfirmed}
+      onBack={handlePrevious}
+      backLabel="Back to Services"
+      backAriaLabel="Back to Services"
+      footer={
+        showFooter ? (
+          <BookingFooter
+            onPrevious={handlePrevious}
+            onNext={handleConfirmBooking}
+            nextLabel="Confirm & Book"
+            loadingLabel="Confirming..."
+            nextDisabled={!selectedDate || !selectedTime}
+            isNextLoading={isSubmitting}
+            nextIcon={false}
+          />
+        ) : undefined
+      }
+    >
       {isLoading ? (
         <DateTimeSelectSkeleton />
       ) : error ? (
-        <div className="rounded-2xl border bg-card p-12 text-center space-y-4 max-w-xl mx-auto">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-red-100 text-red-600 dark:bg-red-950/60 dark:text-red-400">
-            <AlertCircle className="h-8 w-8" />
-          </div>
-          <div className="space-y-2">
-            <h2 className="text-xl font-bold text-foreground">Error</h2>
-            <p className="text-muted-foreground text-sm">{error}</p>
-          </div>
-          <Button variant="outline" onClick={handlePrevious} className="gap-2">
-            <ArrowLeft className="h-4 w-4" />
-            Go Back
-          </Button>
-        </div>
+        <StateMessage
+          icon={AlertCircle}
+          tone="error"
+          size="lg"
+          title="Error"
+          description={error}
+          action={
+            <Button
+              variant="outline"
+              onClick={handlePrevious}
+              className="gap-2"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              Go Back
+            </Button>
+          }
+        />
       ) : isConfirmed ? (
         /* Confirmed Screen */
         <div
           data-testid="booking-confirmed-card"
-          className="rounded-3xl border bg-card p-8 sm:p-12 text-center space-y-6 max-w-2xl mx-auto shadow-sm"
+          className="mx-auto max-w-2xl space-y-6 rounded-3xl border bg-card p-8 text-center shadow-sm sm:p-12"
         >
-          <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-emerald-100 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400 shadow-inner">
+          <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-emerald-100 text-emerald-600 shadow-inner dark:bg-emerald-950/60 dark:text-emerald-400">
             <CheckCircle2 className="h-10 w-10" />
           </div>
 
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-brand-100 text-brand-800 dark:bg-brand-950 dark:text-brand-300">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-brand-100 px-3 py-1 text-xs font-semibold text-brand-800 dark:bg-brand-950 dark:text-brand-300">
               <Sparkles className="h-3.5 w-3.5" />
               <span>Confirmed Appointment</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
+            <h2 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
               You&apos;re All Set!
             </h2>
-            <p className="text-muted-foreground text-sm max-w-md mx-auto">
+            <p className="mx-auto max-w-md text-sm text-muted-foreground">
               Your appointment with{" "}
               <span className="font-semibold text-foreground">
                 {coiffeur?.displayName}
@@ -382,19 +373,19 @@ export function DateTimeSelectClient({
           </div>
 
           {/* Reference badge */}
-          <div className="bg-muted/60 dark:bg-muted/30 rounded-xl p-3 inline-block">
-            <p className="text-xs uppercase tracking-wider text-muted-foreground font-medium">
+          <div className="inline-block rounded-xl bg-muted/60 p-3 dark:bg-muted/30">
+            <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
               Booking Reference
             </p>
-            <p className="text-lg font-mono font-bold text-brand-600 dark:text-brand-400">
+            <p className="font-mono text-lg font-bold text-brand">
               {bookingReference}
             </p>
           </div>
 
           {/* Receipt Breakdown Card */}
-          <div className="rounded-2xl border bg-background/60 p-5 text-left space-y-4">
+          <div className="space-y-4 rounded-2xl border bg-background/60 p-5 text-left">
             <div className="flex items-center gap-3 border-b pb-3">
-              <CalendarIcon className="h-5 w-5 text-brand-600 dark:text-brand-400 shrink-0" />
+              <CalendarIcon className="h-5 w-5 shrink-0 text-brand" />
               <div>
                 <p className="text-xs text-muted-foreground">Date & Time</p>
                 <p className="text-sm font-semibold text-foreground">
@@ -404,7 +395,7 @@ export function DateTimeSelectClient({
             </div>
 
             <div className="flex items-center gap-3 border-b pb-3">
-              <MapPin className="h-5 w-5 text-brand-600 dark:text-brand-400 shrink-0" />
+              <MapPin className="h-5 w-5 shrink-0 text-brand" />
               <div>
                 <p className="text-xs text-muted-foreground">Salon Location</p>
                 <p className="text-sm font-semibold text-foreground">
@@ -415,7 +406,7 @@ export function DateTimeSelectClient({
 
             {coiffeur?.phone && (
               <div className="flex items-center gap-3 border-b pb-3">
-                <Phone className="h-5 w-5 text-brand-600 dark:text-brand-400 shrink-0" />
+                <Phone className="h-5 w-5 shrink-0 text-brand" />
                 <div>
                   <p className="text-xs text-muted-foreground">Salon Contact</p>
                   <p className="text-sm font-semibold text-foreground">
@@ -426,7 +417,9 @@ export function DateTimeSelectClient({
             )}
 
             <div>
-              <p className="text-xs text-muted-foreground mb-2">Booked Services</p>
+              <p className="mb-2 text-xs text-muted-foreground">
+                Booked Services
+              </p>
               <div className="space-y-1.5">
                 {selectedServices.map((svc) => (
                   <div
@@ -446,15 +439,15 @@ export function DateTimeSelectClient({
                 ))}
               </div>
 
-              <div className="border-t pt-3 mt-3 flex items-center justify-between text-base font-bold">
+              <div className="mt-3 flex items-center justify-between border-t pt-3 text-base font-bold">
                 <span className="text-foreground">Total</span>
-                <span className="text-brand-600 dark:text-brand-400">{formatPrice(totalPrice)}</span>
+                <span className="text-brand">{formatPrice(totalPrice)}</span>
               </div>
             </div>
           </div>
 
           {/* Action buttons */}
-          <div className="flex flex-col sm:flex-row gap-3 pt-2">
+          <div className="flex flex-col gap-3 pt-2 sm:flex-row">
             <Button
               type="button"
               variant="outline"
@@ -464,11 +457,7 @@ export function DateTimeSelectClient({
               <Scissors className="h-4 w-4" />
               Book Another Appointment
             </Button>
-            <Button
-              type="button"
-              onClick={handleGoHome}
-              className="flex-1 bg-brand-600 hover:bg-brand-700 text-white font-medium"
-            >
+            <Button type="button" onClick={handleGoHome} className="flex-1">
               Back to Home
             </Button>
           </div>
@@ -477,11 +466,9 @@ export function DateTimeSelectClient({
         /* Date & Time Selection View */
         <div className="space-y-8">
           {/* Step heading */}
-          <div className="space-y-1">
-            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
-              Choose Date & Time
-            </h2>
-            <p className="text-sm text-muted-foreground">
+          <div className={sectionHeading}>
+            <h2 className={sectionTitle}>Choose Date & Time</h2>
+            <p className={sectionDescription}>
               Select your preferred appointment date and time with{" "}
               {coiffeur?.displayName}.
             </p>
@@ -491,21 +478,21 @@ export function DateTimeSelectClient({
           {bookingError && (
             <div
               data-testid="booking-error-alert"
-              className="rounded-xl border border-red-200 bg-red-50 dark:border-red-900 dark:bg-red-950/30 p-4 flex items-center gap-3 text-sm text-red-600 dark:text-red-400"
+              className="flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-600 dark:border-red-900 dark:bg-red-950/30 dark:text-red-400"
             >
               <AlertCircle className="h-5 w-5 shrink-0" />
               <span>{bookingError}</span>
             </div>
           )}
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
             {/* Left 2 Cols: Date & Time Selectors */}
-            <div className="lg:col-span-2 space-y-8">
+            <div className="space-y-8 lg:col-span-2">
               {/* 1. Date Selector */}
               <div className="space-y-3">
                 <div className="flex items-center gap-2">
-                  <CalendarIcon className="h-5 w-5 text-brand-600 dark:text-brand-400" />
-                  <h3 className="font-semibold text-foreground text-base">
+                  <CalendarIcon className="h-5 w-5 text-brand" />
+                  <h3 className="text-base font-semibold text-foreground">
                     Select Date
                   </h3>
                 </div>
@@ -513,7 +500,7 @@ export function DateTimeSelectClient({
                 <div
                   role="radiogroup"
                   aria-label="Available appointment dates"
-                  className="grid grid-cols-3 sm:grid-cols-7 gap-2"
+                  className="grid grid-cols-3 gap-2 sm:grid-cols-7"
                 >
                   {availableDates.map((d) => {
                     const isSelected = selectedDate === d.dateString;
@@ -526,11 +513,9 @@ export function DateTimeSelectClient({
                         aria-label={`${d.dayName}, ${d.monthName} ${d.dayNumber}`}
                         onClick={() => setSelectedDate(d.dateString)}
                         className={cn(
-                          "flex flex-col items-center justify-center p-3 rounded-xl border text-center transition-all duration-150",
-                          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2",
-                          isSelected
-                            ? "border-brand-600 bg-brand-600 text-white shadow-sm font-semibold shadow-brand-200 dark:shadow-none"
-                            : "border-border bg-card hover:border-brand-300 dark:hover:border-brand-800 text-foreground",
+                          "flex flex-col items-center justify-center rounded-xl p-3 text-center",
+                          focusRing,
+                          solidSelection(isSelected),
                         )}
                       >
                         <span
@@ -543,7 +528,7 @@ export function DateTimeSelectClient({
                         >
                           {d.dayName}
                         </span>
-                        <span className="text-lg font-bold leading-tight my-0.5">
+                        <span className="my-0.5 text-lg font-bold leading-tight">
                           {d.dayNumber}
                         </span>
                         <span
@@ -565,8 +550,8 @@ export function DateTimeSelectClient({
               {/* 2. Time Slot Selector */}
               <div className="space-y-4">
                 <div className="flex items-center gap-2">
-                  <Clock className="h-5 w-5 text-brand-600 dark:text-brand-400" />
-                  <h3 className="font-semibold text-foreground text-base">
+                  <Clock className="h-5 w-5 text-brand" />
+                  <h3 className="text-base font-semibold text-foreground">
                     Select Time Slot
                   </h3>
                 </div>
@@ -576,15 +561,15 @@ export function DateTimeSelectClient({
                     const GroupIcon = group.icon;
                     return (
                       <div key={group.period} className="space-y-2">
-                        <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-                          <GroupIcon className="h-3.5 w-3.5 text-brand-600 dark:text-brand-400" />
+                        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                          <GroupIcon className="h-3.5 w-3.5 text-brand" />
                           <span>{group.label}</span>
                         </div>
 
                         <div
                           role="radiogroup"
                           aria-label={`${group.label} time slots`}
-                          className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2"
+                          className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6"
                         >
                           {group.slots.map((slot) => {
                             const isSelected = selectedTime === slot;
@@ -597,11 +582,9 @@ export function DateTimeSelectClient({
                                 aria-label={`${slot} slot`}
                                 onClick={() => setSelectedTime(slot)}
                                 className={cn(
-                                  "py-2.5 px-3 rounded-lg border text-sm font-medium transition-all text-center",
-                                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2",
-                                  isSelected
-                                    ? "border-brand-600 bg-brand-600 text-white shadow-sm shadow-brand-200 dark:shadow-none font-semibold"
-                                    : "border-border bg-card text-foreground hover:border-brand-300 dark:hover:border-brand-800",
+                                  "rounded-lg px-3 py-2.5 text-center text-sm font-medium",
+                                  focusRing,
+                                  solidSelection(isSelected),
                                 )}
                               >
                                 {slot}
@@ -618,32 +601,25 @@ export function DateTimeSelectClient({
 
             {/* Right Column: Appointment Summary Card */}
             <div className="space-y-6">
-              <Card className="max-w-none p-5 space-y-5 border rounded-2xl shadow-sm bg-card">
-                <h3 className="font-bold text-base text-foreground pb-2 border-b">
+              <Card className={summaryCard}>
+                <h3 className="border-b pb-2 text-base font-bold text-foreground">
                   Booking Summary
                 </h3>
 
                 {/* Coiffeur preview */}
                 <div className="flex items-center gap-3">
-                  <Avatar className="h-11 w-11 border-2 border-border/60 shrink-0">
-                    {coiffeur?.avatarUrl && (
-                      <AvatarImage
-                        src={coiffeur.avatarUrl}
-                        alt={coiffeur.displayName}
-                      />
-                    )}
-                    <AvatarFallback className="bg-brand-100 text-brand-800 font-semibold dark:bg-brand-950 dark:text-brand-200 text-sm">
-                      {initials}
-                    </AvatarFallback>
-                  </Avatar>
+                  <CoiffeurAvatar
+                    coiffeur={coiffeur ?? { displayName: "", avatarUrl: null }}
+                    size="sm"
+                  />
                   <div className="min-w-0 flex-1">
-                    <p className="font-semibold text-sm text-foreground truncate">
+                    <p className="truncate text-sm font-semibold text-foreground">
                       {coiffeur?.displayName}
                     </p>
-                    <p className="text-xs text-muted-foreground truncate">
+                    <p className="truncate text-xs text-muted-foreground">
                       {coiffeur?.salonName}
                     </p>
-                    <p className="text-[11px] text-muted-foreground truncate">
+                    <p className="truncate text-[11px] text-muted-foreground">
                       {coiffeur?.address}
                     </p>
                   </div>
@@ -651,19 +627,19 @@ export function DateTimeSelectClient({
 
                 {/* Selected Services */}
                 <div className="space-y-2 border-t pt-3">
-                  <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                     Services ({selectedServices.length})
                   </p>
-                  <div className="space-y-2 max-h-48 overflow-y-auto pr-1">
+                  <div className="max-h-48 space-y-2 overflow-y-auto pr-1">
                     {selectedServices.map((service) => (
                       <div
                         key={service.id}
                         className="flex items-center justify-between text-xs"
                       >
-                        <span className="text-foreground truncate pr-2">
+                        <span className="truncate pr-2 text-foreground">
                           {service.name}
                         </span>
-                        <span className="font-semibold text-foreground shrink-0">
+                        <span className="shrink-0 font-semibold text-foreground">
                           {formatPrice(service.priceCents)}
                         </span>
                       </div>
@@ -672,33 +648,33 @@ export function DateTimeSelectClient({
                 </div>
 
                 {/* Selected Date & Time Preview */}
-                <div className="border-t pt-3 space-y-1.5">
-                  <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+                <div className="space-y-1.5 border-t pt-3">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                     Schedule
                   </p>
                   {formattedDateTimeString ? (
-                    <div className="flex items-center gap-2 text-xs font-semibold text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-950/30 p-2.5 rounded-lg border border-brand-200 dark:border-brand-900">
+                    <div className="flex items-center gap-2 rounded-lg border border-brand-200 bg-brand-50 p-2.5 text-xs font-semibold text-brand-600 dark:border-brand-900 dark:bg-brand-950/30 dark:text-brand-400">
                       <CalendarIcon className="h-4 w-4 shrink-0" />
                       <span>{formattedDateTimeString}</span>
                     </div>
                   ) : (
-                    <p className="text-xs text-muted-foreground italic">
+                    <p className="text-xs italic text-muted-foreground">
                       Please pick a time slot
                     </p>
                   )}
                 </div>
 
                 {/* Totals */}
-                <div className="border-t pt-3 space-y-1">
+                <div className="space-y-1 border-t pt-3">
                   <div className="flex items-center justify-between text-xs text-muted-foreground">
                     <span>Est. Duration</span>
                     <span className="font-medium text-foreground">
                       {formatDuration(totalDuration)}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between text-sm font-bold pt-1">
+                  <div className="flex items-center justify-between pt-1 text-sm font-bold">
                     <span className="text-foreground">Total Price</span>
-                    <span className="text-lg text-brand-600 dark:text-brand-400">
+                    <span className="text-lg text-brand">
                       {formatPrice(totalPrice)}
                     </span>
                   </div>
@@ -709,7 +685,7 @@ export function DateTimeSelectClient({
                   type="button"
                   onClick={handleConfirmBooking}
                   disabled={!selectedDate || !selectedTime || isSubmitting}
-                  className="w-full gap-2 bg-brand-600 hover:bg-brand-700 text-white font-medium py-3 disabled:opacity-50 disabled:pointer-events-none transition-all shadow-sm"
+                  className="w-full gap-2 py-3 shadow-sm"
                 >
                   {isSubmitting ? (
                     <span>Confirming...</span>
@@ -723,30 +699,8 @@ export function DateTimeSelectClient({
               </Card>
             </div>
           </div>
-
-          {/* Bottom navigation */}
-          <div className="flex items-center justify-between pt-6 border-t">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={handlePrevious}
-              className="gap-2"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              Previous
-            </Button>
-
-            <Button
-              type="button"
-              onClick={handleConfirmBooking}
-              disabled={!selectedDate || !selectedTime || isSubmitting}
-              className="gap-2 bg-brand-600 hover:bg-brand-700 text-white font-medium px-8 disabled:opacity-50 disabled:pointer-events-none"
-            >
-              {isSubmitting ? "Confirming..." : "Confirm & Book"}
-            </Button>
-          </div>
         </div>
       )}
-    </div>
+    </BookingPage>
   );
 }

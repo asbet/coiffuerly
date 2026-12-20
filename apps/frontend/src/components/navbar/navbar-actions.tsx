@@ -6,6 +6,7 @@ import { useTheme } from "next-themes";
 import { useParams, usePathname, useRouter } from "next/navigation";
 import { Button } from "@/ui/button";
 import Link from "next/link";
+import { getInitials } from "@/lib/format";
 import { AUTH_CHANGE_EVENT, notifyAuthChange } from "@/lib/auth-events";
 
 interface User {
@@ -65,10 +66,7 @@ export default function NavbarActions() {
     if (!isMenuOpen) return;
 
     const handleClickOutside = (event: MouseEvent) => {
-      if (
-        menuRef.current &&
-        !menuRef.current.contains(event.target as Node)
-      ) {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
         setIsMenuOpen(false);
       }
     };
@@ -105,7 +103,7 @@ export default function NavbarActions() {
       <div className="flex items-center space-x-4">
         <div className="h-10 w-10" /> {/* Placeholder */}
         <div className="hidden md:flex items-center space-x-2">
-          <div className="h-10 w-20 bg-gray-100 dark:bg-gray-800 animate-pulse rounded-md" />
+          <div className="h-10 w-20 animate-pulse rounded-md bg-muted" />
         </div>
       </div>
     );
@@ -115,15 +113,7 @@ export default function NavbarActions() {
     ? [user.firstName, user.lastName].filter(Boolean).join(" ")
     : "";
 
-  // Generate initials
-  const initials = fullName
-    ? fullName
-        .split(" ")
-        .map((part) => part.charAt(0))
-        .join("")
-        .slice(0, 2)
-        .toUpperCase()
-    : (user?.email?.charAt(0).toUpperCase() ?? "U");
+  const initials = getInitials(fullName || user?.email, "U");
 
   return (
     <div className="flex items-center space-x-4">
@@ -131,7 +121,7 @@ export default function NavbarActions() {
       <Button
         variant="ghost"
         size="icon"
-        className="ring-offset-background focus-visible:outline-hidden focus-visible:ring-ring inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground h-10 w-10 text-muted-foreground hover:text-foreground"
+        className="h-10 w-10 text-muted-foreground hover:text-foreground"
         onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
       >
         <span className="sr-only">Toggle theme</span>

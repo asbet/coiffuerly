@@ -44,7 +44,7 @@ export function BookingSteps({ currentStep, className }: BookingStepsProps) {
               key={step}
               className={cn(
                 "flex items-center gap-2 transition-colors",
-                isCurrent && "font-semibold text-brand-600 dark:text-brand-400",
+                isCurrent && "font-semibold text-brand",
                 isDone && "text-muted-foreground",
                 !isCurrent && !isDone && "text-muted-foreground/60",
               )}
@@ -69,4 +69,3 @@ export function BookingSteps({ currentStep, className }: BookingStepsProps) {
     </div>
   );
 }
-

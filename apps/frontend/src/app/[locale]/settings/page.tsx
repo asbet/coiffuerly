@@ -6,6 +6,7 @@ import { useParams, usePathname, useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { ArrowLeft, Globe, Palette, User } from "lucide-react";
 
+import { Container } from "@/components/layout/container";
 import { Button } from "@/ui/button";
 import {
   Card,
@@ -53,7 +54,7 @@ export default function SettingsPage() {
     : "";
 
   return (
-    <div className="w-full max-w-2xl mx-auto py-8 px-4 sm:px-6 lg:px-8 space-y-6">
+    <Container size="md" className="space-y-6 py-8">
       <div>
         <Button asChild variant="ghost" className="-ml-2 mb-2 gap-2">
           <Link href={`/${locale}`}>
@@ -70,7 +71,7 @@ export default function SettingsPage() {
         </p>
       </div>
 
-      <Card className="max-w-none">
+      <Card>
         <CardHeader>
           <div className="flex items-center gap-2">
             <Palette className="h-5 w-5 text-primary" />
@@ -93,7 +94,7 @@ export default function SettingsPage() {
         </CardContent>
       </Card>
 
-      <Card className="max-w-none">
+      <Card>
         <CardHeader>
           <div className="flex items-center gap-2">
             <Globe className="h-5 w-5 text-primary" />
@@ -115,7 +116,7 @@ export default function SettingsPage() {
         </CardContent>
       </Card>
 
-      <Card className="max-w-none">
+      <Card>
         <CardHeader>
           <div className="flex items-center gap-2">
             <User className="h-5 w-5 text-primary" />
@@ -140,6 +141,6 @@ export default function SettingsPage() {
           </div>
         </CardContent>
       </Card>
-    </div>
+    </Container>
   );
 }

@@ -37,17 +37,15 @@
 
     /* Auth Page specific variables */
     --auth-bg-from: 214 100% 97%; /* blue-50 */
-    --auth-bg-to: 210 40% 96%;    /* slate-100 */
+    --auth-bg-to: 210 40% 96%; /* slate-100 */
     --card-glass: 0 0% 100% / 0.8;
     --input-glass: 0 0% 100% / 0.5;
     --border-glass: 214.3 31.8% 91.4%; /* gray-200 */
-    --social-bg: 0 0% 100%;
-    --social-border: 214.3 31.8% 91.4%;
 
     /* Navbar specific */
     --navbar-bg: 0 0% 100% / 1;
     --navbar-border: 214.3 31.8% 91.4%; /* gray-200 */
-    --navbar-text: 215.4 16.3% 46.9%;   /* gray-600 */
+    --navbar-text: 215.4 16.3% 46.9%; /* gray-600 */
     --navbar-text-hover: 221.2 83.2% 53.3%; /* brand-600 */
   }
 
@@ -82,18 +80,16 @@
 
     /* Auth Page specific variables - Dark Mode */
     --auth-bg-from: 222.2 47.4% 11.2%; /* gray-900 */
-    --auth-bg-to: 217.2 32.6% 17.5%;    /* gray-800 */
+    --auth-bg-to: 217.2 32.6% 17.5%; /* gray-800 */
     --card-glass: 217.2 32.6% 17.5% / 0.8;
     --input-glass: 222.2 47.4% 11.2% / 0.5;
     --border-glass: 217.2 32.6% 25%; /* gray-700 */
-    --social-bg: 217.2 32.6% 17.5%; /* gray-800 */
-    --social-border: 217.2 32.6% 25%;
 
     /* Navbar specific - Dark Mode */
-    --navbar-bg: 222.2 47.4% 11.2% / 1;    /* gray-900 */
+    --navbar-bg: 222.2 47.4% 11.2% / 1; /* gray-900 */
     --navbar-border: 217.2 32.6% 20%; /* gray-800 */
-    --navbar-text: 215 20.2% 65.1%;     /* gray-300 */
-    --navbar-text-hover: 213 94% 68%;   /* brand-400 */
+    --navbar-text: 215 20.2% 65.1%; /* gray-300 */
+    --navbar-text-hover: 213 94% 68%; /* brand-400 */
   }
 }
 
@@ -124,6 +120,11 @@
 
   --color-card: hsl(var(--card));
   --color-card-foreground: hsl(var(--card-foreground));
+
+  --color-navbar: hsl(var(--navbar-bg));
+  --color-navbar-border: hsl(var(--navbar-border));
+  --color-navbar-text: hsl(var(--navbar-text));
+  --color-navbar-text-hover: hsl(var(--navbar-text-hover));
 
   --color-brand-50: #eff6ff;
   --color-brand-100: #dbeafe;
@@ -181,19 +182,22 @@
 }
 
 @utility auth-gradient {
-  background: linear-gradient(to bottom right, hsl(var(--auth-bg-from)), hsl(var(--auth-bg-to)));
+  background: linear-gradient(
+    to bottom right,
+    hsl(var(--auth-bg-from)),
+    hsl(var(--auth-bg-to))
+  );
+}
+
+@utility text-brand {
+  @apply text-brand-600 dark:text-brand-400;
 }
 
 @utility glass-card {
   background-color: hsl(var(--card-glass));
   backdrop-filter: blur(8px);
-  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  box-shadow:
+    0 20px 25px -5px rgb(0 0 0 / 0.1),
+    0 8px 10px -6px rgb(0 0 0 / 0.1);
   border: 0;
-}
-
-@utility social-button {
-  background-color: hsl(var(--social-bg));
-  border: 1px solid hsl(var(--social-border));
-  color: hsl(var(--foreground));
-  @apply ring-offset-background focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 border h-11 w-full px-4 hover:bg-gray-50 dark:hover:bg-gray-700;
 }

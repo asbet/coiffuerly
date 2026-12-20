@@ -1,7 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { type Control, type FieldPath, type FieldValues } from "react-hook-form";
+import {
+  type Control,
+  type FieldPath,
+  type FieldValues,
+} from "react-hook-form";
 import { Eye, EyeOff, type LucideIcon } from "lucide-react";
 
 import { Input } from "@/ui/input";
@@ -88,9 +92,7 @@ export function FormFieldItem<
       name={name}
       render={({ field }) => (
         <FormItem>
-          <FormLabel className="text-gray-700 dark:text-gray-300">
-            {label}
-          </FormLabel>
+          <FormLabel className="text-foreground">{label}</FormLabel>
           <FormControl>
             <div className="relative">
               {/* Leading icon */}

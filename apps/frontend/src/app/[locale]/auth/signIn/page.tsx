@@ -5,26 +5,20 @@ import { useParams, useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import Link from "next/link";
-import { Loader2, Mail, Lock, ArrowRight, Scissors } from "lucide-react";
+import { Mail, Lock } from "lucide-react";
 
 import { getMessages } from "@/lib/i18n";
 import { login } from "@/services/auth";
 import { notifyAuthChange } from "@/lib/auth-events";
-
-import { Button } from "@/ui/button";
 import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  CardFooter,
-} from "@/ui/card";
+  AuthError,
+  AuthFooterLink,
+  AuthLayout,
+} from "@/components/auth/auth-layout";
+import { AuthSubmitButton } from "@/components/auth/auth-submit-button";
 import { Form } from "@/ui/form";
-import { Alert, AlertDescription } from "@/ui/alert";
 import { FormFieldItem } from "@/components/form";
 import { createLoginSchema } from "../auth-schema";
-import Brand from "@/components/brand";
 
 export default function SignInPage() {
   const { locale } = useParams<{ locale: string }>();
@@ -89,78 +83,43 @@ export default function SignInPage() {
   }
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center p-4 auth-gradient">
-      <div className="absolute inset-0 bg-grid-slate-100/50 [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))] dark:bg-grid-slate-700/10 -z-10" />
+    <AuthLayout
+      title={t.auth.signin.title}
+      footer={
+        <AuthFooterLink
+          prompt="Don't have an account?"
+          href={`/${locale}/auth/signup`}
+          label="Sign Up"
+        />
+      }
+    >
+      <AuthError message={globalError} />
 
-      <Card className="w-full max-w-md glass-card">
-        <CardHeader className="space-y-4 text-center pb-2">
-          <Brand />
+      <Form {...form}>
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+          <FormFieldItem
+            control={form.control}
+            name="email"
+            label={t.auth.signup.fields.email}
+            type="email"
+            placeholder="name@example.com"
+            icon={Mail}
+          />
 
-          <CardTitle className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+          <FormFieldItem
+            control={form.control}
+            name="password"
+            label={t.auth.signup.fields.password}
+            type="password"
+            placeholder="••••••••"
+            icon={Lock}
+          />
+
+          <AuthSubmitButton loading={loading} loadingLabel="Signing In...">
             {t.auth.signin.title}
-          </CardTitle>
-        </CardHeader>
-
-        <CardContent className="pt-4">
-          {globalError && (
-            <Alert variant="destructive" className="mb-6">
-              <AlertDescription>{globalError}</AlertDescription>
-            </Alert>
-          )}
-
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-              <FormFieldItem
-                control={form.control}
-                name="email"
-                label={t.auth.signup.fields.email}
-                type="email"
-                placeholder="name@example.com"
-                icon={Mail}
-              />
-
-              <FormFieldItem
-                control={form.control}
-                name="password"
-                label={t.auth.signup.fields.password}
-                type="password"
-                placeholder="••••••••"
-                icon={Lock}
-              />
-
-              <Button
-                type="submit"
-                className="w-full h-10 bg-brand-600 hover:bg-brand-700 text-white shadow-lg transition-all duration-200"
-                disabled={loading}
-              >
-                {loading ? (
-                  <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Signing In...
-                  </>
-                ) : (
-                  <>
-                    {t.auth.signin.title}
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </>
-                )}
-              </Button>
-            </form>
-          </Form>
-        </CardContent>
-
-        <CardFooter className="flex flex-col space-y-4 border-t border-[hsl(var(--social-border))] bg-slate-50/50 dark:bg-slate-950/20 p-6 rounded-b-xl">
-          <div className="text-sm text-center text-slate-500 dark:text-slate-400">
-            Don&apos;t have an account?{" "}
-            <Link
-              href={`/${locale}/auth/signup`}
-              className="text-brand-600 dark:text-brand-400 font-semibold hover:underline transition-colors"
-            >
-              Sign Up
-            </Link>
-          </div>
-        </CardFooter>
-      </Card>
-    </div>
+          </AuthSubmitButton>
+        </form>
+      </Form>
+    </AuthLayout>
   );
 }

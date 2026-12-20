@@ -39,7 +39,7 @@ export function WelcomePopup() {
             setName(user.firstName);
           }
         }
-      } catch (e) {
+      } catch {
         // ignore JSON parse error
       }
 
@@ -67,18 +67,18 @@ export function WelcomePopup() {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, scale: 0.9, y: 20 }}
           transition={{ type: "spring", stiffness: 300, damping: 25 }}
-          className="fixed bottom-6 right-6 z-50 pointer-events-none"
+          className="pointer-events-none fixed bottom-6 right-6 z-50"
         >
-          <div className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200/50 dark:border-slate-800/50 shadow-2xl rounded-2xl p-4 flex items-center gap-4 min-w-[300px]">
-            <div className="h-10 w-10 rounded-full bg-brand-100 dark:bg-brand-900/50 flex items-center justify-center text-brand-600 dark:text-brand-400">
-              <Sparkles className="w-5 h-5" />
+          <div className="flex min-w-[300px] items-center gap-4 rounded-2xl border border-border bg-card/80 p-4 shadow-2xl backdrop-blur-md">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-100 text-brand-600 dark:bg-brand-900/50 dark:text-brand-400">
+              <Sparkles className="h-5 w-5" />
             </div>
             <div className="flex flex-col">
-              <span className="font-semibold text-slate-900 dark:text-white text-sm">
+              <span className="text-sm font-semibold text-foreground">
                 {welcomeText}
               </span>
-              <span className="text-slate-500 dark:text-slate-400 text-xs flex items-center gap-1">
-                <CheckCircle2 className="w-3 h-3" />
+              <span className="flex items-center gap-1 text-xs text-muted-foreground">
+                <CheckCircle2 className="h-3 w-3" />
                 {subText}
               </span>
             </div>
