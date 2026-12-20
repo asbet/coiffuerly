@@ -1,13 +1,17 @@
-export enum Role {
-  USER = "USER",
-  OWNER = "OWNER",
-  ADMIN = "ADMIN",
-}
+export const Role = {
+  USER: "USER",
+  OWNER: "OWNER",
+  ADMIN: "ADMIN",
+} as const;
 
-export enum SignupRole {
-  USER = "USER",
-  OWNER = "OWNER",
-}
+export type Role = (typeof Role)[keyof typeof Role];
+
+export const SignupRole = {
+  USER: "USER",
+  OWNER: "OWNER",
+} as const;
+
+export type SignupRole = (typeof SignupRole)[keyof typeof SignupRole];
 
 export interface Service {
   id: string;
@@ -38,12 +42,14 @@ export interface CoiffeurQueryResponse {
   coiffeur: Coiffeur | null;
 }
 
-export enum AppointmentStatus {
-  PENDING = "PENDING",
-  CONFIRMED = "CONFIRMED",
-  CANCELLED = "CANCELLED",
-  COMPLETED = "COMPLETED",
-}
+export const AppointmentStatus = {
+  PENDING: "PENDING",
+  CONFIRMED: "CONFIRMED",
+  CANCELLED: "CANCELLED",
+  COMPLETED: "COMPLETED",
+} as const;
+
+export type AppointmentStatus = (typeof AppointmentStatus)[keyof typeof AppointmentStatus];
 
 export interface AppointmentServiceItem {
   id: string;
